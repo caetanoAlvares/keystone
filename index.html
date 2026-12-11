@@ -1,760 +1,855 @@
 <!doctype html>
-<!-- Fictional banking UI mockup (Keystone). Static demo data only. Not a real bank. -->
+<!-- Maqueta fictícia de banca privada Keystone. -->
 <html lang="pt-PT">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#071120">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="theme-color" content="#0A1A2F">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230A1A2F'/%3E%3Cpath d='M13 46V33l8-10 4 5-6 7v11zm38 0V33l-8-10-4 5 6 7v11zM24 18h16l-4 14h-8z' fill='%23C9A227'/%3E%3C/svg%3E">
-<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230A1A2F'/%3E%3Cpath d='M13 46V33l8-10 4 5-6 7v11zm38 0V33l-8-10-4 5 6 7v11zM24 18h16l-4 14h-8z' fill='%23C9A227'/%3E%3C/svg%3E">
-<title>Keystone Private</title>
+<meta name="apple-mobile-web-app-title" content="Keystone">
+<meta name="mobile-web-app-capable" content="yes">
+<title>Keystone Private Banking</title>
+<link id="favicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='13' fill='%23071120'/%3E%3Cpath d='M12 49V36L23 24m29 25V36L41 24M17 49V38l8-9m22 20V38l-8-9M23 18h18l-5 15h-8z' fill='none' stroke='%23dcc396' stroke-width='1.5'/%3E%3C/svg%3E">
+<link id="touchIcon" rel="apple-touch-icon">
+<link id="manifest" rel="manifest">
 <style>
-:root{
-  color-scheme:dark;--navy:#0a1a2f;--panel:#11243b;--line:#263951;
-  --gold:#c9a227;--light-gold:#e7c86d;--text:#f4f6fb;--muted:#a0aec2;
-  --green:#77dbb2;--top:env(safe-area-inset-top,0px);--bottom:env(safe-area-inset-bottom,0px);
-  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
-}
+:root{color-scheme:dark;--ink:#071120;--line:#ffffff12;--text:#f0ede6;--muted:#a3afbe;--gold:#dcc396;--green:#99c5af;--red:#e5a19a;--b:env(safe-area-inset-bottom,0px);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
 *{box-sizing:border-box}
-body{margin:0;background:#050e1b;color:var(--text);-webkit-tap-highlight-color:transparent}
-button,input{font:inherit}
-button{color:inherit;cursor:pointer}
-button:focus-visible,input:focus-visible{outline:2px solid var(--light-gold);outline-offset:3px}
-button:disabled{opacity:.35;cursor:default}
 [hidden]{display:none!important}
-h1,h2,h3,p{margin:0}
+body{margin:0;background:#030913;color:var(--text);-webkit-tap-highlight-color:transparent}
+button,input{font:inherit;color:inherit}
+button{border:0;background:none;padding:0;cursor:pointer}
+button:active{opacity:.68}
+:focus-visible{outline:2px solid var(--gold);outline-offset:-2px;border-radius:4px}
+h1,h2,p,dl,dd{margin:0}
 svg{display:block}
-.num,.amount,.key,.reference{font-variant-numeric:tabular-nums}
-.amount{white-space:nowrap}
-.app{width:100%;max-width:430px;height:100dvh;margin:auto;position:relative;
-  overflow:hidden;background:var(--navy);box-shadow:0 0 80px #0007}
-.login,.shell{height:100%;display:flex;flex-direction:column}
-.login{overflow:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;
-  padding:calc(24px + var(--top)) 24px calc(22px + var(--bottom));
-  background:radial-gradient(ellipse at 50% 10%,#1b3450 0%,var(--navy) 62%)}
-.login-inner{width:min(100%,290px);margin:auto;text-align:center;padding:12px 0}
-.brand{display:inline-flex;align-items:center;gap:8px;color:var(--light-gold);
-  font-size:12px;font-weight:720;letter-spacing:.23em;white-space:nowrap}
-.brand svg{width:26px;height:26px;color:var(--gold)}
-.login .brand{font-size:23px;gap:8px}
-.login .brand svg{width:45px;height:45px}
-.private-label,.eyebrow{font-size:10px;font-weight:720;letter-spacing:.19em;text-transform:uppercase}
-.private-label{color:var(--muted);margin:7px 0 clamp(20px,5vh,47px)}
-.face,.key,.icon-button,.nav-item,.quick,.bar,.action-row,.back{
-  border:0;background:none;padding:0}
-.face{display:flex;align-items:center;justify-content:center;gap:8px;margin:auto;
-  color:var(--light-gold);min-height:44px;font-weight:650;font-size:14px}
-.face svg{width:21px;height:21px}
-.pin-label{color:var(--muted);font-size:13px;margin-top:12px}
-.dots{display:flex;justify-content:center;gap:13px;padding:17px 0 22px}
-.dot{width:9px;height:9px;border:1px solid #8797ad;border-radius:50%;transition:.18s}
-.dot.filled{background:var(--light-gold);border-color:var(--light-gold);transform:scale(1.13)}
-.dots.unlocking{animation:pulse .4s ease both}
-@keyframes pulse{50%{transform:scale(1.13)}100%{opacity:.2;transform:scale(.94)}}
-.pad{display:grid;grid-template-columns:repeat(3,1fr);justify-items:center;gap:8px 11px}
-.key{display:grid;place-items:center;width:clamp(48px,8.5vh,65px);aspect-ratio:1;border-radius:50%;
-  border:1px solid #35485f;background:#ffffff09;font-size:24px;transition:background .15s,transform .15s}
-.key:active{background:#ffffff24;transform:scale(.93)}
-.key.delete{background:none;border-color:transparent}
-.key svg{width:23px;height:23px}
-.demo{color:var(--muted);font-size:11px;margin-top:18px}
-.top{display:flex;align-items:center;justify-content:space-between;gap:12px;
-  padding:calc(var(--top) + 10px) 20px 8px;min-height:calc(var(--top) + 58px);flex:none}
-.icon-button{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;
-  background:#ffffff0b;position:relative;flex:none}
-.icon-button svg,.back svg{width:20px;height:20px}
-.unread{position:absolute;width:8px;height:8px;border-radius:50%;background:var(--gold);
-  border:2px solid var(--navy);right:9px;top:8px}
-.scroll{overflow:auto;flex:1;min-height:0;overscroll-behavior-y:contain;
-  -webkit-overflow-scrolling:touch;scrollbar-width:none}
-.scroll::-webkit-scrollbar{display:none}
-.view{padding:9px 20px 24px;animation:enter .24s cubic-bezier(.2,.8,.2,1) both}
-@keyframes enter{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
-h1{font-size:29px;font-weight:740;letter-spacing:-.043em;line-height:1.13}
-.page-title{margin:3px 0 16px}
-.subtitle{color:var(--muted);font-size:13px;line-height:1.45;margin-top:6px}
-.eyebrow{color:var(--light-gold);margin-bottom:5px}
-.hero{margin-top:16px;border:1px solid #786234;border-radius:20px;position:relative;overflow:hidden;
-  min-height:128px;padding:17px 16px;background:radial-gradient(ellipse at 90% 0%,#38433f 0%,transparent 65%),
-  linear-gradient(125deg,#203653,#14263e 74%);box-shadow:0 9px 24px #020a1555}
-.hero::before,.hero::after{content:"";position:absolute;pointer-events:none;border:1px solid #e8c66c25;
-  width:185px;height:185px;transform:rotate(35deg);border-radius:29px;right:-78px;top:2px}
-.hero::after{right:-55px;top:17px}
-.hero > *{position:relative;z-index:1}
-.hero-label{color:#e2e8f1;font-size:13px}
-.hero .amount{font-size:clamp(21px,7vw,34px);font-weight:730;letter-spacing:-.053em;margin-top:5px}
-.hero .eye{position:absolute;top:10px;right:11px;width:36px;height:36px;color:var(--light-gold)}
-.hero-foot{color:#c3cede;font-size:11px;margin-top:9px}
-.quicks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin:17px 0 21px}
-.quick{display:grid;justify-items:center;gap:7px;font-size:11px;font-weight:620;min-width:0}
-.quick span:first-child,.tile{display:grid;place-items:center;width:41px;height:41px;border-radius:13px;
-  color:var(--light-gold);background:#c9a22715;border:1px solid #c9a22728;flex:none}
-.quick svg,.tile svg{width:19px;height:19px}
-.quick:active span:first-child,.action-row:active,.nav-item:active{background:#ffffff12}
-.section-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:20px 0 9px}
-h2{font-size:17px;letter-spacing:-.02em}
-.link{border:0;background:none;color:var(--light-gold);font-size:12px;font-weight:670;padding:6px 0;white-space:nowrap}
-.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden}
-.action-row,.tx{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:10px 11px;min-width:0}
-.action-row + .action-row,.tx + .tx{border-top:1px solid var(--line)}
-.row-copy{flex:1;min-width:0}
-.row-title{font-size:13px;font-weight:660;line-height:1.25;overflow-wrap:anywhere}
-.row-sub{font-size:11px;color:var(--muted);line-height:1.35;margin-top:3px}
-.row-right{text-align:right;flex:none}
-.row-right .amount,.action-row > .amount{font-size:13px;font-weight:690}
-.credit{color:var(--green)}
-.chev{width:15px;height:15px;color:var(--muted);flex:none}
-.tx .tile,.action-row .tile{width:34px;height:34px;border-radius:11px}
-.tile.blue{color:#a7cef4;background:#6caae91a;border-color:#6caae925}
-.tile.green{color:#87dfbd;background:#56c49d18;border-color:#56c49d28}
-.tile.rose{color:#efb3bf;background:#cf77921c;border-color:#cf779229}
-.tile.purple{color:#cfc0fb;background:#a98ae823;border-color:#a98ae82d}
-.teaser{display:flex;gap:14px;align-items:center;padding:13px;margin-top:12px}
-.teaser-chart{display:flex;align-items:flex-end;gap:4px;height:33px;flex:none}
-.teaser-chart i{display:block;width:6px;border-
-radius:3px 3px 1px 1px;background:#766844}
-.teaser-chart i:nth-last-child(2){background:var(--light-gold)}
-.date{font-size:12px;color:#c3cede;font-weight:680;margin:16px 0 7px;text-transform:capitalize}
-.date:first-letter{text-transform:uppercase}
-.nav{flex:none;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));
-  border-top:1px solid #283951;background:#0e1e33;padding:5px 4px calc(5px + var(--bottom));z-index:2}
-.nav-item{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
-  min-height:46px;color:#a6b3c5;font-size:10px;font-weight:630;border-radius:10px}
-.nav-item svg{width:21px;height:21px}
-.nav-item[aria-current="page"]{color:var(--light-gold);background:#c9a22713}
-.chart-panel,.donut-panel,.form,.detail{padding:15px}
-.chart-head{display:flex;justify-content:space-between;align-items:baseline;gap:7px;flex-wrap:wrap}
-.chart-value{font-size:20px;font-weight:720;letter-spacing:-.03em;margin-top:4px}
-.chart-wrap{display:grid;grid-template-columns:auto minmax(0,1fr);gap:7px;margin-top:15px}
-.axis{height:132px;display:flex;flex-direction:column;justify-content:space-between;
-  color:var(--muted);font-size:9px;text-align:right}
-.plot{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:2px;position:relative}
-.plot::before{content:"";position:absolute;inset:0 0 17px;
-  background:repeating-linear-gradient(to bottom,#ffffff17 0 1px,transparent 1px 33.333%);pointer-events:none}
-.bar{z-index:1;display:grid;grid-template-rows:132px 17px;min-width:0;align-items:end;justify-items:center}
-.bar i{display:block;width:72%;max-width:19px;min-width:4px;height:var(--height);
-  background:linear-gradient(#8a794b,#544a35);border-radius:4px 4px 1px 1px}
-.bar[aria-pressed="true"] i{background:linear-gradient(#f2d689,#b38a27);box-shadow:0 0 13px #d4ae4433}
-.bar span{font-size:9px;color:var(--muted)}
-.bar[aria-pressed="true"] span{color:var(--light-gold)}
-.donut-layout{display:grid;grid-template-columns:104px minmax(0,1fr);align-items:center;gap:17px;margin-top:13px}
-.donut{width:104px;height:104px}
-.legend{list-style:none;padding:0;margin:0;display:grid;gap:7px;font-size:12px}
-.legend li{display:flex;gap:6px;align-items:center}
-.legend i{width:8px;height:8px;border-radius:50%;flex:none}
-.legend .num{margin-left:auto;color:#dfe6f2}
-.average{border-top:1px solid var(--line);padding-top:12px;margin-top:15px;display:flex;
-  justify-content:space-between;gap:6px;align-items:baseline;font-size:12px;color:var(--muted)}
-.average strong{color:var(--text)}
-.metal{aspect-ratio:1.62;border-radius:19px;border:1px solid #687077;padding:clamp(12px,4vw,17px);
-  display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;position:relative;
-  background:repeating-linear-gradient(104deg,#ffffff06 0 1px,transparent 1px 4px),
-  radial-gradient(ellipse at 89% 7%,#59606a 0%,#303845 34%,transparent 70%),
-  linear-gradient(128deg,#222b38,#0d1420 70%);box-shadow:0 12px 24px #02071188}
-.metal::after{content:"";position:absolute;right:-35px;bottom:-45px;width:170px;height:170px;
-  border:1px solid #f5d6862b;transform:rotate(37deg);border-radius:20px;pointer-events:none}
-.metal-top,.metal-foot{display:flex;align-items:center;justify-content:space-between;gap:6px}
-.metal .brand{font-size:10px}
-.metal .private-label{margin:0;color:var(--light-gold);font-size:9px}
-.chip-line{display:flex;align-items:center;gap:9px;color:#dfc888}
-.chip{width:34px;height:26px}
-.contactless{width:20px;height:20px}
-.card-number{font-size:clamp(15px,4.9vw,22px);letter-spacing:.09em;font-weight:620;color:#f0e2ba;white-space:nowrap}
-.metal-foot{font-size:10px;letter-spacing:.075em;color:#e5dfd1}
-.metal-foot small{display:block;font-size:7px;color:#c9c4bb;margin-bottom:2px}
-.scheme{width:37px;height:24px;color:var(--light-gold)}
-.back{display:inline-flex;align-items:center;gap:4px;color:var(--light-gold);
-  font-size:13px;min-height:31px;margin-bottom:9px}
-.payment-options{margin-bottom:13px}
-.form label{display:block;margin-bottom:13px;font-size:12px;color:#d5dfed;font-weight:620}
-.form input{display:block;width:100%;min-width:0;margin-top:5px;padding:10px 11px;
-  min-height:43px;background:#0c1b2e;border:1px solid #394d66;border-radius:9px;color:var(--text);font-size:16px}
-.form input::placeholder{color:#8292a8}
-.primary{border:0;border-radius:11px;color:#162034;background:linear-gradient(110deg,#e9cf80,#c6a044);
-  min-height:44px;width:100%;font-weight:750;padding:9px 12px}
-.detail p{font-size:13px;color:#c3cede;line-height:1.5}
-.detail p + p{margin-top:9px}
-.detail h2{margin-bottom:8px}
-.detail dl{margin:0 0 13px}
-.detail dl div{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--line);font-size:13px}
-.detail dt{color:var(--muted)}
-.detail dd{margin:0;text-align:right;overflow-wrap:anywhere;min-width:0}
-.success{text-align:center}
-.success .primary{margin-top:15px}
-.check{width:62px;height:62px;margin:4px auto 13px;color:var(--light-gold)}
-.check path{stroke-dasharray:30;stroke-dashoffset:30;animation:draw .55s .14s ease forwards}
-@keyframes draw{to{stroke-dashoffset:0}}
-.profile{display:flex;align-items:center;gap:12px;padding:14px;margin-bottom:13px}
-.avatar{display:grid;place-items:center;width:49px;height:49px;flex:none;border-radius:50%;
-  color:var(--light-gold);font-weight:750;background:#c9a22720;border:1px solid #c9a22750}
-.overlay{position:absolute;inset:0;background:#020710a9;z-index:4;display:flex;
-  align-items:flex-end;animation:enter .18s ease}
-.sheet{width:100%;max-height:85%;overflow:auto;background:#172b44;border:1px solid #41546c;
-  border-radius:22px 22px 0 0;padding:13px 18px calc(18px + var(--bottom));box-shadow:0 -14px 36px #0007}
-.grabber{width:32px;height:4px;background:#728198;border-radius:4px;margin:0 auto 8px}
-.sheet-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
-.sheet-body{margin:9px 0 13px;color:#cdd8e7;font-size:13px;line-height:1.5}
-.sheet .reference{font-size:24px;letter-spacing:.16em;color:var(--light-gold)}
-.secondary{background:#ffffff0c;color:var(--text);border:1px solid var(--line);margin-top:8px}
-@media(min-width:431px){.app{border-inline:1px solid #26364b}}
-@media(max-width:350px){.view{padding-inline:13px}.top{padding-inline:13px}.nav-item{font-size:9px}.tx{gap:7px}.row-right .amount{font-size:12px}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+.mobile{position:relative;max-width:430px;margin:auto;height:100vh;height:100dvh;background:var(--ink);border-inline:1px solid #ffffff0d;isolation:isolate}
+.shell{height:100%;display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+.icon{width:21px;height:21px;flex:none}
+.mark{width:34px;height:34px}
+.top{display:flex;align-items:center;justify-content:space-between;padding:calc(8px + env(safe-area-inset-top,0px)) 18px 7px 21px;border-bottom:1px solid var(--line);z-index:1;transition:box-shadow .2s}
+.top.scrolled{box-shadow:0 6px 12px #020711a0}
+.brand{display:inline-flex;align-items:center;gap:8px;color:var(--gold);font:13px Georgia,serif;letter-spacing:.24em}
+.icon-btn{position:relative;display:grid;place-items:center;width:44px;height:44px;color:var(--muted);flex:none}
+.dot{position:absolute;top:10px;right:11px;width:6px;height:6px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 2px var(--ink)}
+main{min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#58647855 transparent;padding:24px 21px 30px}
+.view{animation:appear .24s ease-out both}
+@keyframes appear{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+nav{display:grid;grid-template-columns:repeat(5,1fr);padding:3px 5px calc(5px + var(--b));background:#0a1422;border-top:1px solid var(--line)}
+nav button{display:grid;justify-items:center;align-content:center;gap:4px;min-height:52px;color:var(--muted);font-size:10px;position:relative}
+nav [aria-current]{color:var(--gold)}
+nav [aria-current]::before{content:"";position:absolute;top:-4px;width:18px;height:1px;background:var(--gold)}
+.eyebrow,.section h2,.overline{font-size:11px;font-weight:650;letter-spacing:.13em;text-transform:uppercase;color:var(--muted)}
+h1{font-size:30px;font-weight:470;letter-spacing:-.047em;line-height:1.12}
+.greeting,.login-name{font-family:Georgia,serif;font-weight:400;letter-spacing:-.04em}
+.caption,.sub{font-size:12px;color:var(--muted)}
+.caption{margin-top:7px}
+.gold,.link,.back{color:var(--gold)}
+.pos{color:var(--green)}
+.neg{color:var(--red)}
+.money{white-space:nowrap}
+.hero{position:relative;isolation:isolate;overflow:hidden;margin:22px -1px 0;padding:16px 16px 14px;border:1px solid #d5be941f;border-radius:4px;background:radial-gradient(ellipse at 100% 0%,#233145,#101c2c 61%,#0b1725)}
+.hero::after,.metal::after,.login-art::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(169deg,transparent 0 3px,#c7b99409 3px 4px);z-index:-1}
+.watermark{position:absolute;right:-21px;top:-38px;width:180px;height:180px;opacity:.16;z-index:-1;color:var(--gold)}
+.hero-top{display:flex;justify-content:space-between;align-items:center;height:22px}
+.hero .icon-btn{margin-right:-10px}
+.figure{display:block;margin:7px 0 9px;font-size:clamp(24px,8vw,34px);font-weight:330;letter-spacing:-.05em;line-height:1.15}
+.hero-foot{border-top:1px solid var(--line);padding-top:10px;display:flex;justify-content:space-between;gap:6px;color:var(--muted);font-size:11px}
+.quick{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin:17px -3px 22px}
+.quick button{display:grid;justify-items:center;gap:5px;font-size:11px;color:#d9dfe6}
+.quick .icon{width:18px;height:18px}
+.quick button:first-child .glyph{color:var(--gold);border-color:#dcc39640}
+.glyph{display:grid;place-items:center;width:35px;height:35px;border:1px solid var(--line);border-radius:8px;color:#aab8c9;flex:none}
+.quick .glyph{width:39px;height:39px;border-radius:50%}
+.section{margin-top:23px}
+.section-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-bottom:7px;border-bottom:1px solid var(--line)}
+.link{font-size:12px;min-height:36px;text-align:left}
+.section-head .link{min-height:28px}
+.row{width:100%;display:flex;align-items:center;gap:10px;min-height:61px;padding:8px 0;border-bottom:1px solid var(--line);text-align:left}
+button.row:hover{background:#ffffff04}
+.copy{display:grid;gap:2px;min-width:0;flex:1}
+.copy strong{font-size:14px;line-height:1.25;font-weight:560}
+.sub{overflow-wrap:anywhere;line-height:1.3}
+.tail{font-size:13px;text-align:right;flex:none}
+.chev{width:14px;height:14px;color:var(--muted)}
+.client{margin-top:24px;padding-top:12px;border-top:1px solid var(--line)}
+.avatar{display:grid;place-items:center;width:39px;height:39px;border-radius:50%;border:1px solid #dcc39647;background:#201f20;color:var(--gold);font:14px Georgia,serif;flex:none}
+.back{display:inline-flex;align-items:center;gap:5px;min-height:35px;font-size:12px;margin:-8px 0 8px}
+.back .icon{width:16px;height:16px}
+.heading{margin-bottom:20px}
+.day{font-size:11px;text-transform:uppercase;letter-spacing:.085em;color:var(--muted);padding:14px 0 6px;margin-top:6px;border-bottom:1px solid var(--line);font-weight:620}
+input{width:100%;min-height:46px;background:#0e1a29;border:1px solid #ffffff22;border-radius:5px;padding:10px 12px;font-size:16px}
+.chips{display:flex;gap:7px;margin:12px 0;flex-wrap:wrap}
+.chips button,.badge{border:1px solid var(--line);border-radius:4px;padding:6px 9px;color:var(--muted);font-size:11px}
+.chips [aria-pressed=true],.badge{color:var(--gold);border-color:#dcc39644}
+.badge{padding:2px 6px}
+.facts{border-top:1px solid var(--line);margin:14px 0}
+.facts div{display:grid;grid-template-columns:minmax(90px,1fr) minmax(0,1.55fr);gap:10px;padding:11px 0;border-bottom:1px solid var(--line);font-size:13px}
+dt{color:var(--muted)}
+dd{text-align:right;overflow-wrap:anywhere}
+.primary,.secondary{width:100%;min-height:46px;border-radius:4px;padding:10px 14px;font-size:14px;font-weight:650}
+.primary{background:var(--gold);color:#171b20}
+.secondary{border:1px solid #dcc39648;color:var(--gold)}
+.field{display:grid;gap:5px;margin-bottom:15px;font-size:13px;color:var(--muted)}
+form{margin-top:14px}
+.error{min-height:20px;color:var(--red);font-size:12px;margin:4px 0 8px}
+.metal{position:relative;isolation:isolate;overflow:hidden;aspect-ratio:1.76;border:1px solid #cdb98d57;border-radius:10px;padding:15px 17px;color:var(--gold);background:radial-gradient(ellipse at 88% 0%,#343842,#131b27 66%,#101723);display:grid;align-content:space-between}
+.metal::after{background:repeating-linear-gradient(174deg,#bfccdb0b 0 1px,transparent 1px 4px)}
+.metal .watermark{width:78%;height:auto;right:-20%;top:-16%}
+.card-line{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.card-number{font-size:19px;letter-spacing:.18em}
+.card-foot{font-size:11px;letter-spacing:.12em}
+.switch{width:35px;height:20px;border-radius:20px;border:1px solid #72809278;display:flex;align-items:center;padding:2px}
+.switch::after{content:"";width:13px;height:13px;border-radius:50%;background:#a3afbe;transition:transform .2s}
+[aria-checked=true] .switch{border-color:#dcc39688;background:#dcc39624}
+[aria-checked=true] .switch::after{background:var(--gold);transform:translateX(15px)}
+.chart{width:100%;height:auto;overflow:visible;margin:12px 0 5px}
+.chart text{fill:var(--muted);font-size:10px}
+.chart g[role=button]{cursor:pointer}
+.chart [aria-pressed=true] text{fill:var(--gold)}
+.chart g:focus-visible rect:first-child{stroke:var(--gold);stroke-width:1}
+.delta{font-size:12px;color:var(--muted)}
+.breakdown{display:grid;grid-template-columns:108px 1fr;align-items:center;gap:12px;padding-top:12px}
+.breakdown svg{width:100%}
+.legend{list-style:none;padding:0;margin:0}
+.legend li{display:flex;align-items:center;gap:7px;font-size:12px;padding:5px 0;border-bottom:1px solid var(--line)}
+.legend li span:last-child{margin-left:auto}
+.swatch{width:7px;height:7px;border-radius:1px;flex:none}
+.login{height:100%;overflow:auto;padding:calc(18px + env(safe-area-inset-top,0px)) 24px calc(15px + var(--b));display:flex;flex-direction:column;align-items:center;text-align:center}
+.login-art{position:relative;isolation:isolate;width:100%;height:clamp(88px,18dvh,155px);min-height:88px;margin:auto 0 6px;display:grid;place-items:center;color:var(--gold);background:radial-gradient(ellipse,#d8bb8c16,transparent 66%)}
+.login-art::after{mask-image:radial-gradient(ellipse,#000,transparent 70%)}
+.login-art .mark{width:76px;height:76px}
+.login-brand{font:19px Georgia,serif;letter-spacing:.25em;color:var(--gold);margin-left:.25em}
+.login-name{font-size:25px;margin-top:clamp(13px,3.8dvh,32px)}
+.face{display:flex;align-items:center;gap:8px;min-height:40px;margin:7px 0 11px;padding:0 14px;border:1px solid #dcc3964f;border-radius:5px;color:var(--gold);font-size:13px}
+.dots{display:flex;gap:13px;justify-content:center;margin:10px 0 9px}
+.dots i{width:7px;height:7px;border:1px solid #aeb8c8a0;border-radius:50%}
+.dots .filled{background:var(--gold);border-color:var(--gold)}
+.pad{display:grid;grid-template-columns:repeat(3,1fr);gap:3px 15px;width:min(100%,264px);margin:0 auto 10px}
+.pad button{display:grid;place-items:center;min-height:clamp(37px,7dvh,53px);border-bottom:1px solid var(--line);font-size:24px;font-weight:350}
+.pad button:active{background:#ffffff15}
+.login-foot{margin-top:auto;color:var(--muted);font-size:11px}
+dialog{position:fixed;inset:auto 0 0;width:min(100%,430px);max-width:100%;max-height:85dvh;margin:0 auto;padding:10px 21px calc(20px + var(--b));border:1px solid #ffffff24;border-radius:14px 14px 0 0;background:#101c2b;color:var(--text);overflow:auto}
+dialog[open]{animation:appear .2s ease-out}
+dialog::backdrop{background:#02060bba}
+.grip{width:32px;height:3px;border-radius:2px;background:#8593a26b;margin:0 auto}
+.dialog-head{display:flex;align-items:center;justify-content:space-between;margin:5px -5px 8px 0}
+.dialog-head h2{font-size:20px;font-weight:510}
+.toast{position:absolute;z-index:3;inset:auto 14px calc(68px + var(--b));padding:10px 14px;background:#172537;border:1px solid #d7be944d;border-radius:5px;font-size:13px}
+.skeleton{height:13px;border-radius:3px;background:linear-gradient(100deg,#152235 30%,#253347 50%,#152235 70%) 0/250% 100%;animation:shimmer .95s infinite;margin-bottom:16px}
+.skeleton.big{height:109px;margin:24px 0}
+@keyframes shimmer{to{background-position:-170%}}
+.success{text-align:center;padding:22px 0 12px}
+.success svg{width:59px;height:59px;margin:0 auto 15px;color:var(--green)}
+.success path{stroke-dasharray:30;animation:draw .45s ease-out both}
+@keyframes draw{from{stroke-dashoffset:30}to{stroke-dashoffset:0}}
+@media(max-width:350px){main{padding-inline:14px}.row{gap:7
+px}.breakdown{grid-template-columns:86px 1fr}.tail{font-size:12px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition:none!important}}
 </style>
 </head>
 <body>
-<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" style="position:absolute">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
 <defs>
-<symbol id="mark" viewBox="0 0 64 64"><path fill="currentColor" d="M8 49V33l10-12 5 6-7 9v13zm48 0V33L46 21l-5 6 7 9v13zM22 15h20l-5 18H27z"/></symbol>
-<symbol id="i-face" viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3m13-5h3a2 2 0 0 1 2 2v3M3 16v3a2 2 0 0 0 2 2h3m8 0h3a2 2 0 0 0 2-2v-3M8 9v1m8-1v1m-4-1v4h-1m-3 3c2 2 6 2 8 0"/></symbol>
-<symbol id="erase" viewBox="0 0 24 24"><path d="M21 6H9l-6 6 6 6h12zM12 9l6 6m0-6-6 6"/></symbol>
-<symbol id="home" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10H3zM9 20v-6h6v6"/></symbol>
-<symbol id="activity" viewBox="0 0 24 24"><path d="M4 7h15m-4-4 4 4-4 4m5 6H5m4-4-4 4 4 4"/></symbol>
-<symbol id="stats" viewBox="0 0 24 24"><path d="M3 20h18M6 16v-5m6 5V5m6 11V8"/></symbol>
-<symbol id="card" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 10h18m-14 5h4"/></symbol>
-<symbol id="more" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></symbol>
-<symbol id="bell" viewBox="0 0 24 24"><path d="M5 10a7 7 0 0 1 14 0c0 3 1 5 2 6H3c1-1 2-3 2-6zm4 9a3 3 0 0 0 6 0"/></symbol>
-<symbol id="eye" viewBox="0 0 24 24"><path d="M2 12s4-6 10-6 10 6 10 6-4 6-10 6-10-6-10-6Z"/><circle cx="12" cy="12" r="2.5"/></symbol>
-<symbol id="eye-off" viewBox="0 0 24 24"><path d="m3 3 18 18M10 6a9 9 0 0 1 2 0c6 0 10 6 10 6a18 18 0 0 1-3 3m-3 2a9 9 0 0 1-4 1C6 18 2 12 2 12a18 1
-8 0 0 1 4-4"/></symbol>
-<symbol id="send" viewBox="0 0 24 24"><path d="m3 10 18-7-7 18-3-8-8-3zm8 3L21 3"/></symbol>
-<symbol id="receipt" viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2zm3 5h6m-6 4h6"/></symbol>
-<symbol id="phone" viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18h2"/></symbol>
-<symbol id="deposit" viewBox="0 0 24 24"><path d="M12 3v11m-4-4 4 4 4-4m-12 4v5a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"/></symbol>
-<symbol id="wallet" viewBox="0 0 24 24"><path d="M19 7H6a3 3 0 0 1 0-6h11v6M3 4v14a3 3 0 0 0 3 3h13v-4m0-6V7"/><path d="M21 11h-5a3 3 0 0 0 0 6h5z"/></symbol>
-<symbol id="save" viewBox="0 0 24 24"><path d="M4 8h16l-2 12H6zm3 0 3-5h4l3 5m-8 6h6"/></symbol>
-<symbol id="shop" viewBox="0 0 24 24"><path d="M5 7h14l2 13H3zm4 1V6a3 3 0 0 1 6 0v2"/></symbol>
-<symbol id="car" viewBox="0 0 24 24"><path d="m5 10 2-5h10l2 5m-14 0h14l2 3v5H3v-5zm1 8v2m12-2v2M6 14h2m8 0h2"/></symbol>
-<symbol id="food" viewBox="0 0 24 24"><path d="M5 3v5a3 3 0 0 0 6 0V3M8 3v18m11 0V3c-3 2-4 5-4 10h4"/></symbol>
-<symbol id="play" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="4"/><path d="m10 9 5 3-5 3z"/></symbol>
-<symbol id="plane" viewBox="0 0 24 24"><path d="M12 21v-4m-4 4 4-2 4 2m-4-4-9 2v-4l7-5V5c0-3 4-3 4 0v5l7 5v4l-9-2Z"/></symbol>
-<symbol id="health" viewBox="0 0 24 24"><path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z"/></symbol>
-<symbol id="lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/></symbol>
-<symbol id="settings" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16M8 4v4m8 2v4m-6 2v4"/></symbol>
-<symbol id="help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 4 3c-1 .5-1 1-1 2m0 3h.01"/></symbol>
-<symbol id="chevron" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
-<symbol id="back" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></symbol>
-<symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
-<symbol id="wave" viewBox="0 0 24 24"><path d="M5 9a5 5 0 0 1 0 6m4-9a9 9 0 0 1 0 12m4-15a13 13 0 0 1 0 18"/></symbol>
+<linearGradient id="engraving" x2="1" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#f0dcad"/><stop offset=".52" stop-color="#d4b784"/><stop offset="1" stop-color="#997c54"/></linearGradient>
+<symbol id="arch" viewBox="0 0 64 64"><path d="M8 53V36L21 22m35 31V36L43 22M14 53V38l10-11m26 26V38L40 27M20 53V41l7-9m17 21V41l-7-9M21 15h22l-5 5-3 15h-6l-3-15zM26 20h12M30 23l2 9 2-9" fill="none" stroke="url(#engraving)" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 </defs>
 </svg>
-
-<div class="app">
-  <section class="login" id="login" aria-label="Acesso Keystone">
-    <div class="login-inner">
-      <div class="brand"><svg aria-hidden="true"><use href="#mark"/></svg>KEYSTONE</div>
-      <p class="private-label">Private Banking</p>
-      <button class="face" id="face"></button>
-      <p class="pin-label" id="pin-label">Introduza o PIN</p>
-      <div class="dots" id="dots" role="status" aria-label="0 de 6 dígitos"></div>
-      <div class="pad" id="pad" aria-label="Teclado numérico"></div>
-    </div>
+<div class="mobile">
+  <section id="login" class="login" aria-label="Acesso à banca privada">
+    <div class="login-art" aria-hidden="true"><svg class="mark"><use href="#arch"/></svg></div>
+    <div class="login-brand">KEYSTONE</div>
+    <p class="eyebrow">Private Banking</p>
+    <h1 class="login-name">Bem-vindo, Caetano</h1>
+    <button class="face" id="faceLogin" data-act="unlock">Entrar com Face ID</button>
+    <p class="caption">Introduza o PIN de seis dígitos</p>
+    <div class="dots" id="pinDots" role="status" aria-label="0 de 6 dígitos"></div>
+    <div class="pad" id="pinPad" aria-label="Teclado numérico"></div>
+    <p class="login-foot">Última sessão hoje às 03:41</p>
   </section>
   <div class="shell" id="shell" hidden>
     <header class="top" id="top"></header>
-    <main class="scroll" id="scroll" tabindex="-1"></main>
-    <nav class="nav" id="nav" aria-label="Navegação principal"></nav>
+    <main id="main" tabindex="-1"></main>
+    <nav id="nav" aria-label="Navegação principal"></nav>
   </div>
-  <div class="overlay" id="overlay" hidden>
-    <section class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
-      <div class="grabber"></div>
-      <div class="sheet-head"><h2 id="sheet-title"></h2><button class="icon-button" id="close-sheet" aria-label="Fechar"></button></div>
-      <div class="sheet-body" id="sheet-body"></div>
-      <div id="sheet-actions"></div>
-    </section>
-  </div>
+  <div class="toast" id="toast" role="status" hidden></div>
 </div>
-
+<dialog id="dialog" aria-labelledby="dialogTitle">
+  <div class="grip" aria-hidden="true"></div>
+  <div class="dialog-head"><h2 id="dialogTitle"></h2><button class="icon-btn" id="dismiss" data-act="close" aria-label="Fechar" autofocus></button></div>
+  <div id="dialogBody"></div>
+</dialog>
 <script>
 "use strict";
-
-const $ = id => document.getElementById(id);
-const icon = (name, cls = "") => `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#${name}"/></svg>`;
-const brand = `<span class="brand"><svg aria-hidden="true"><use href="#mark"/></svg>KEYSTONE</span>`;
-const safe = value => String(value).replace(/[&<>"']/g, char => ({
-  "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;"
-})[char]);
-const decimal = new Intl.NumberFormat("pt-PT", {minimumFractionDigits:2, maximumFractionDigits:2});
-const dateFormat = new Intl.DateTimeFormat("pt-PT", {
-  weekday:"long", day:"numeric", month:"long", timeZone:"UTC"
+const $=id=>document.getElementById(id);
+const paths={
+  home:"M3 11 12 3l9 8v9h-6v-6H9v6H3z",bank:"m3 8 9-5 9 5H3zm2 3v7m5-7v7m4-7v7m5-7v7M3 21h18",
+  activity:"M5 6h14m-14 6h14m-14 6h10M3 6h.01M3 12h.01M3 18h.01",card:"M3 6h18v13H3zm0 4h18m-14 5h4",
+  more:"M5 12h.01m7 0h.01m7 0h.01",bell:"M18 9a6 6 0 0 0-12 0c0 5-2 6-2 8h16c0-2-2-3-2-8zm-8 11a2 2 0 0 0 4 0",
+  eye:"M2 12s4-6 10-6 10 6 10 6-4 6-10 6S2 12 2 12zm13 0a3 3 0 1 1-6 0 3 3 0 0 1 6 0z",hide:"m3 3 18 18M10 6l2 0c6 0 10 6 10 6a20 20 0 0 1-4 4M6 7a19 19 0 0 0-4 5s4 6 10 6l3-.4",
+  arrow:"m9 6 6 6-6 6",back:"m15 6-6 6 6 6",close:"m6 6 12 12M18 6 6 18",
+  send:"m3 10 18-7-7 18-3-8-8-3zm8 3L21 3",phone:"M8 3h8a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm3 14h2",
+  chart:"M4 3v17h17M8 16v-3m5 3V9m5 7V5",growth:"m3 18 6-6 4 3 7-9m-5 0h5v5",save:"M4 8h16l-2 12H6zm3 0 3-5h4l3 5m-8 6h6",
+  bag:"M5 8h14l2 12H3zm4 0V6a3 3 0 0 1 6 0v2",food:"M4 3v5a3 3 0 0 0 6 0V3M7 3v18m12 0V3c-3 2-4 6-4 10h4",
+  car:"m5 10 2-5h10l2 5m-14 0h14l2 3v5H3v-5zm1 8v2m12-2v2M6 14h2m8 0h2",plane:"m10 10-7 4v3l7-2v4l-2 2h8l-2-2v-4l7 2v-3l-7-4V5a2 2 0 0 0-4 0z",
+  health:"M9 4h6v5h5v6h-5v5H9v-5H4V9h5z",screen:"M3 5h18v14H3zm7 4 5 3-5 3z",book:"M4 4h7l1 2 1-2h7v15h-7l-1 1-1-1H4zm8 2v14",
+  cash:"M3 6h18v12H3zm12 6a3 3 0 1 1-6 0 3 3 0 0 1 6 0zm-9 0h.01m12 0h.01",down:"M12 4v15m-5-5 5 5 5-5",
+  face:"M8 3H5a2 2 0 0 0-2 2v3m13-5h3a2 2 0 0 1 2 2v3M3 16v3a2 2 0 0 0 2 2h3m8 0h3a2 2 0 0 0 2-2v-3M8 9h.01m8 0h.01m-4 0v4h-1m-2 3c2 2 4 2 6 0",
+  erase:"M9 5h12v14H9l-7-7zm3 4 6 6m0-6-6 6",lock:"M5 10h14v11H5zm3 0V7a4 4 0 0 1 8 0v3m-4 5v2",
+  wave:"M5 9a5 5 0 0 1 0 6m4-9a9 9 0 0 1 0 12m4-15a13 13 0 0 1 0 18",
+  help:"M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0zM9 9a3 3 0 1 1 4 3c-1 .5-1 1-1 2m0 3h.01",
+  settings:"M4 6h16M4 12h16M4 18h16M8 4v4m8 2v4m-6 2v4",file:"M6 3h9l3 3v15H6zm3 7h6m-6 4h6"
+};
+const icon=(name,cls="")=>`<svg class="icon ${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${paths[name]}"/></svg>`;
+const mark=(cls="mark")=>`<svg class="${cls}" viewBox="0 0 64 64" aria-hidden="true"><use href="#arch"/></svg>`;
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function money(c,signed=false){
+  const n=String(Math.abs(c)).padStart(3,"0");
+  const sign=c<0?"−":signed&&c>0?"+":"";
+  return sign+n.slice(0,-2).replace(/\B(?=(\d{3})+(?!\d))/g,".")+","+n.slice(-2)+" €";
+}
+const cash=(c,signed=false)=>`<span class="money">${prefs.hidden?"•••• €":money(c,signed)}</span>`;
+const date=(d,options)=>new Intl.DateTimeFormat("pt-PT",{timeZone:"UTC",...options}).format(new Date(d+"T12:00:00Z"));
+const today="2026-12-11";
+const dayLabel=d=>(d===today?"Hoje, ":d==="2026-12-10"?"Ontem, ":"")+date(d,{day:"numeric",month:"long"});
+const monthNames=["Janeiro","Fevereiro","Março","Abril","Maio","Junho","Julho","Agosto","Setembro","Outubro","Novembro","Dezembro"];
+const tabs=[["home","home","Início"],["accounts","bank","Contas"],["moves","activity","Movimentos"],["cards","card","Cartões"],["more","more","Mais"]];
+function iban(serial){
+  const digits="09980001"+String(serial).padStart(11,"0");
+  const check=98-Number(BigInt(digits+"00")%97n);
+  return ("PT50"+digits+String(check).padStart(2,"0")).match(/.{1,4}/g).join(" ");
+}
+const accounts=[
+  {name:"Conta Private",kind:"Conta à ordem",last:"7842",iban:iban(7842),balance:1420911487},
+  {name:"Conta Rendimento",kind:"Poupança à ordem",last:"6307",iban:iban(6307),balance:11377935}
+];
+const total=accounts.reduce((sum,a)=>sum+a.balance,0);
+const people=[
+  ["Gonçalo Ferreira",iban(3761182),"912 000 381"],
+  ["Inês Valente",iban(4901160),"913 000 726"],
+  ["Miguel Duarte",iban(2086373),"914 000 904"],
+  ["Sofia Matos",iban(6170584),"916 000 543"]
+];
+const groups={
+  market:["Supermercado","bag","Essenciais"],food:["Restauração","food","Restauração"],
+  travel:["Viagens e estadias","plane","Viagens"],transport:["Transportes e combustível","car","Mobilidade"],
+  retail:["Compras","bag","Compras"],services:["Serviços e subscrições","screen","Essenciais"],
+  health:["Saúde e bem-estar","health","Essenciais"],school:["Educação","book","Essenciais"],
+  transfer:["Transferências","send","Outros"],cash:["Levantamentos","cash","Outros"],
+  income:["Rendimentos","down","Outros"],home:["Casa","home","Essenciais"]
+};
+const merchants={
+  pd:["Pingo Doce","market","Rua de São Bento, Lisboa"],co:["Continente","market","Centro Colombo, Lisboa"],
+  me:["Mercadona","market","Taguspark, Oeiras"],ga:["Galp","transport","Av. de Ceuta, Lisboa"],
+  re:["Repsol","transport","A5 · Oeiras"],ta:["TAP Air Portugal","travel","Aeroporto Humberto Delgado, Lisboa"],
+  cp:["CP Comboios","transport","Estação do Oriente, Lisboa"],vo:["Vodafone","services","Av. Dom João II, Lisboa","Débito direto"],
+  mo:["MEO","services","Av. Fontes Pereira de Melo, Lisboa","Débito direto"],ub:["Uber","transport","Lisboa · aplicação"],
+  bo:["Bolt","transport","Lisboa · aplicação"],gf:["Trfr MB Way p/ Gonçalo Ferreira","transfer","Lisboa · canal móvel","MB Way"],
+  iv:["Trfr MB Way p/ Inês Valente","transfer","Lisboa · canal móvel","MB Way"],
+  md:["Trfr MB Way p/ Miguel Duarte","transfer","Lisboa · canal móvel","MB Way"],
+  za:["Zara","retail","Rua Augusta, Lisboa"],ma:["Massimo Dutti","retail","Av. da Liberdade, Lisboa"],
+  ec:["El Corte Inglés","retail","Av. António Augusto de Aguiar, Lisboa"],
+  fn:["Fnac","retail","Armazéns do Chiado, Lisboa"],wo:["Worten","retail","Centro Colombo, Lisboa"],
+  st:["Starbucks","food","Praça Dom Pedro IV, Lisboa"],pa:["A Padaria Portuguesa","food","Praça das Flores, Lisboa"],
+  hg:["Honest Greens","food","Amoreiras, Lisboa"],ra:["Cervejaria Ramiro","food","Av. Almirante Reis, Lisboa"],
+  sp:["Solar dos Presuntos","food","Rua das Portas de Santo Antão, Lisboa"],
+  be:["Belcanto","food","Largo de São Carlos, Lisboa"],di:["DiverXO","food","Calle del Padre Damián, Madrid"],
+  sa:["Sacha","food","Calle de Juan Hurtado de Mendoza, Madrid"],
+  ap:["Apple.com/bill","services","Cork, Irlanda · online"],ne:["Netflix","services","Amesterdão · online"],
+  so:["Spotify","services","Estocolmo · online"],he:["Hermès","retail","Largo do Chiado, Lisboa"],
+  lv:["Louis Vuitton","retail","Av. da Liberdade, Lisboa"],ro:["Torres Joalheiros · Rolex","retail","Av. da Liberdade, Lisboa"],
+  em:["Emirates","travel","Dubai · reserva online"],fs:["Four Seasons Hotel Ritz","travel","Rua Rodrigo da Fonseca, Lisboa"],
+  sc:["Sublime Comporta","travel","Muda, Grândola"],gy:["Holmes Place","health","Amoreiras, Lisboa","Débito direto"],
+  fa:["Farmácia Barral","health","Rua Garrett, Lisboa"],cu:["CUF Tejo","health","Av. 24 de Julho, Lisboa"],
+  un:["Universidade Católica Portuguesa","school","Palma de Cima, Lisboa","Referência Multibanco"],
+  at:["Levantamento Multibanco","cash","Praça Duque de Saldanha, Lisboa","Caixa automático"],
+  fo:["Trfr recebida de Álvares Holding","income","Lisboa · compensação SEPA","Transferência SEPA"],
+  fr:["Trfr recebida de Inês Valente","transfer","Lisboa · canal móvel","MB Way"],
+  dv:["Dividendos · custódia","income","Lisboa · custódia de títulos","Crédito em conta"],
+  rb:["Reembolso · TAP Air Portugal","travel","Aeroporto Humberto Delgado, Lisboa","Reembolso de cartão"],
+  jr:["Juros da Conta Rendimento","income","Lisboa · serviço de depósitos","Crédito em conta"],
+  rf:["Retenção de IRS sobre juros","income","Lisboa · serviço de depósitos","Débito em conta"],
+  ep:["EPAL","home","Av. da Liberdade, Lisboa","Débito direto"],br:["Via Verde","transport","Oeiras · portagens","Débito direto"]
+};
+const ledger=`
+12-11 pd -6842 0844;pa -235 0812;ub -1260 0749
+12-10 ra -12860 2136;ga -9244 1710;ap -299 0734
+12-09 gf -4780 1842;hg -1780 1320
+12-08 vo -5228 0715;cp -2460 0632
+12-07 cu -24610 1635;fr 3675 0918
+12-05 ma -18990 1729;ec -14263 1102
+12-04 ta -129900 1426;st -485 0815
+12-03 fo 25000000 0900;so -899 0703
+12-02 co -11732 1807;gy -9750 0800
+12-01 jr 34592 0910 1;rf -9686 0910 1;ne -1399 0721
+11-30 pd -5391 1824;bo -782 0841
+11-28 ro -4845000 1623;be -64830 2238
+11-26 fs -941760 1135;fa -1847 0943
+11-24 em -845000 1650;pa -425 0817
+11-22 he -728570 1752;sa -23690 1518
+11-20 un -684230 1002;ub -1841 0911
+11-18 lv -389500 1450;re -8633 1226
+11-16 co -8677 1930;cu -21760 1542
+11-13 at -20000 1204;md -7850 0941
+11-10 mo -7399 0730;st -635 0719
+11-07 fn -5799 1834;hg -1930 1241
+11-04 ap -1299 0743;so -899 0704
+11-02 dv 4850321 1529;br -2581 0900
+11-01 jr 32815 0910 1;rf -9188 0910 1;ne -1399 0722
+10-30 sc -274480 1201;pa -395 0828
+10-27 ta -78622 1938;bo -1043 1740
+10-24 ec -54216 1827;sp -15490 1413
+10-22 fr 2550 0920;vo -5228 0710
+10-19 wo -129900 1812;re -7784 1223
+10-16 cu -10430 1609;ga -7388 0855
+10-13 za -8995 1831;pd -4173 1215
+10-10 rb 17682 1634;ap -299 0732
+10-07 gf -6790 1828;cp -3120 0841
+10-03 gy -9750 0800;so -899 0702
+10-01 jr 28998 0910 1;rf -8119 0910 1;ne -1399 0713
+09-29 un -312860 1010;pd -6233 0855
+09-25 ma -24610 1653;hg -1695 1312
+09-22 di -111580 2227;ub -1942 1910
+09-19 ta -111608 1003;st -560 0822
+09-16 ec -16281 1812;cp -1720 0925
+09-12 fa -2869 0948;ep -3490 0718
+09-08 iv -2750 2034;co -5871 1735
+09-05 re -8057 1102;bo -613 0847
+09-01 jr 29809 0910 1;rf -8347 0910 1;ne -1399 0728
+08-29 sc -481296 1217;ga -6836 0919
+08-26 sa -29465 1518;cp -2498 0830
+08-22 lv -178500 1610;fn -24287 1102
+08-19 fs -294896 1041;ub -2273 0814
+08-16 ra -9734 2145;fa -718 1118
+08-12 ta -183759 1611;me -10483 0920
+08-08 at -10000 1041;br -3986 0715
+08-03 fo 1735000 1132;so -899 0703
+08-01 jr 31212 0910 1;rf -8739 0910 1;ne -1399 0726
+07-29 em -498637 1723;hg -1810 1249
+07-26 be -45280 2240;bo -1370 1941
+07-22 za -11278 1806;pd -8241 1134
+07-19 re -7613 1839;iv -3650 1624
+07-14 vo -5228 0708;ap -299 0659
+07-08 cu -18460 1444;pa -302 0825
+07-03 dv 1569412 1530;so -899 0708
+07-01 jr 30714 0910 1;rf -8600 0910 1;ne -1399 
+0716
+06-29 co -7894 1742;cp -2780 1204
+06-25 ma -15640 1827;st -740 0801
+06-21 fs -318526 1148;ga -7733 0909
+06-17 fn -24610 1641;pa -495 0833
+06-14 sp -13480 1415;ub -1422 1242
+06-10 un -589642 0955;mo -7399 0712
+06-05 ec -48716 1721;vo -5228 0710
+06-01 jr 31835 0910 1;rf -8914 0910 1;ne -1399 0720
+`.trim().split("\n").flatMap(line=>{
+  const [day,entries]=line.split(/ (.*)/);
+  return entries.split(";").map(entry=>{
+    const [key,c,time,a]=entry.split(" ");
+    return {day:"2026-"+day,key,c:Number(c),time:time.slice(0,2)+":"+time.slice(2),account:Number(a||0)};
+  });
 });
-const demoDate = Date.UTC(2026, 11, 11);
-const dayLength = 86400000;
-const tabs = [
-  ["home","Início","home"],["activity","Movimentos","activity"],["stats","Estatísticas","stats"],
-  ["cards","Cartões","card"],["more","Mais","more"]
-];
-const categories = {
-  market:["Supermercado","shop","green"], transport:["Transportes","car","blue"],
-  transfer:["Transferências","activity","purple"], subscription:["Subscrições","play","purple"],
-  fuel:["Combustível","car","blue"], travel:["Viagens","plane","blue"],
-  shopping:["Compras","shop","rose"], food:["Restauração","food",""],
-  health:["Saúde","health","green"], income:["Rendimentos","deposit","green"],
-  house:["Casa","home",""]
-};
-const merchants = [
-  ["Pingo Doce","market"],["Continente","market"],["Mercadona","market"],
-  ["Uber","transport"],["Bolt","transport"],["MB WAY · Inês","transfer"],
-  ["MB WAY · Miguel","transfer"],["MB WAY · Joana","transfer"],["MB WAY · Diogo","transfer"],
-  ["Netflix","subscription"],["Spotify","subscription"],["Apple.com/bill","subscription"],
-  ["Galp","fuel"],["Repsol","fuel"],["TAP Air Portugal","travel"],["Zara","shopping"],
-  ["El Corte Inglés","shopping"],["Ramiro","food"],["Cervejaria Trindade","food"],
-  ["Solar dos Presuntos","food"],["Farmácia Central","health"],["Auchan","market"],
-  ["Worten","shopping"],["Hermès","shopping"],["Hotel Valverde","travel"],
-  ["Transferência recebida - Family Office","income"],["Dividendos","income"],
-  ["Condomínio · Lapa","house"],["EPAL","house"],["Brisa","transport"],
-  ["Garagem Avenida","transport"],["Fundação Calouste Gulbenkian","shopping"]
-];
-// Dias anteriores à data da demonstração, índice do comerciante, valor em cêntimos e hora.
-const transactions = [
-  [0,0,-6842,"12:44"],[0,3,-1260,"09:18"],[0,5,-4500,"08:52"],
-  [1,17,-12860,"21:36"],[1,12,-9244,"17:10"],[1,11,-299,"07:34"],
-  [2,16,-38990,"18:26"],[2,21,-11438,"12:15"],
-  [3,20,-2190,"16:41"],[3,4,-970,"10:12"],
-  [4,1,-15263,"18:04"],[4,10,-899,"07:03"],
-  [5,19,-17680,"22:05"],[5,30,-780,"19:02"],
-  [6,14,-118460,"15:44"],[6,7,6500,"11:02"],[6,2,-7633,"10:06"],
-  [7,22,-12999,"15:11"],[7,13,-8122,"09:46"],
-  [8,25,25000000,"09:00"],[8,28,-6290,"07:58"],
-  [9,15,-17490,"19:20"],[9,9,-1399,"07:21"],
-  [10,27,-84000,"09:00"],[10,6,-8500,"08:42"],
-  [11,18,-8450,"21:10"],[11,0,-5248,"13:40"],
-  [12,24,-235000,"12:22"],[12,3,-1540,"11:04"],
-  [13,23,-1840000,"16:04"],[13,30,-1220,"13:31"],
-  [14,26,1834752,"08:45"],[14,17,-21150,"22:16"],
-  [15,16,-42500,"18:54"],[15,20,-3495,"10:17"],
-  [16,8,-2800,"20:04"],[16,21,-13643,"13:50"],
-  [17,12,-8795,"18:31"],[17,29,-560,"15:22"],
-  [19,19,-14780,"21:31"],[19,4,-1380,"19:22"],
-  [20,1,-9842,"12:13"],[20,31,-3500,"10:04"],
-  [22,14,-273640,"17:45"],[22,2,-7369,"09:48"],
-  [25,22,-74900,"14:12"],[25,11,-999,"07:34"],
-  [27,18,-6530,"20:48"],[27,13,-7631,"12:33"],
-  [29,7,-12000,"08:50"],[30,15,-24995,"18:20"],[30,20,-1765,"11:13"],
-  [34,10,-899,"07:02"],[35,3,-1860,"18:22"],[35,0,-7030,"10:58"],
-  [38,25,25000000,"09:00"],[38,9,-1399,"07:21"],
-  [40,27,-84000,"09:00"],[41,18,-9870,"22:05"],[41,12,-9320,"16:44"],
-  [43,26,924840,"09:13"],[44,21,-10255,"15:28"],[45,6,7500,"10:20"],
-  [47,24,-91500,"13:02"],[49,16,-59880,"19:21"],[49,4,-850,"16:05"],
-  [52,17,-16420,"21:44"],[52,11,-299,"07:32"],[54,2,-4768,"11:44"],
-  [56,29,-1450,"17:58"],[58,22,-24899,"13:22"],[59,20,-2574,"12:33"],
-  [61,19,-11890,"21:14"],[62,13,-9120,"18:25"],[63,5,-3400,"09:14"],
-  [64,14,-95680,"14:20"],[66,25,25000000,"09:00"],[66,10,-899,"07:03"],
-  [69,9,-1399,"07:21"],[71,27,-84000,"09:00"]
-];
-const months = [
-  ["Jan","Janeiro",1820462],["Fev","Fevereiro",1248570],["Mar","Março",2218933],
-  ["Abr","Abril",1672005],["Mai","Maio",3345672],["Jun","Junho",2484500],
-  ["Jul","Julho",3685709],["Ago","Agosto",4326816],["Set","Setembro",1942361],
-  ["Out","Outubro",2816070],["Nov","Novembro",8743011],["Dez","Dezembro",1512875]
-];
-const breakdown = [
-  ["Casa",27,"#d8b65b"],["Viagens",24,"#7da7d2"],["Restaurantes",13,"#84c4ae"],
-  ["Compras",22,"#cc9faf"],["Carros",8,"#a49bcc"],["Outros",6,"#77869c"]
-];
-const profile = {
-  documents:{title:"Documentos e extratos",icon:"receipt",copy:"Consulte os extratos mensais das suas contas.",items:[
-    ["Extrato de novembro de 2026","Conta Private · •••• 7842","Período de 1 a 30 de novembro de 2026."],
-    ["Extrato de outubro de 2026","Conta Private · •••• 7842","Período de 1 a 31 de outubro de 2026."]]},
-  notifications:{title:"Notificações",icon:"bell",copy:"Acompanhe os avisos da sua conta.",items:[
-    ["Transferência recebida","3 de dezembro · 09:00","Crédito recebido de Family Office na Conta Private.",25000000],
-    ["Extrato disponível","1 de dezembro · 08:00","O extrato de novembro de 2026 já pode ser consultado em Documentos e extratos."]]},
-  security:{title:"Segurança e privacidade",icon:"lock",copy:"Consulte as opções de acesso e privacidade deste dispositivo.",items:[
-    ["Acesso biométrico","Face ID","Pode usar Face ID para aceder à aplicação neste dispositivo."],
-    ["Dispositivo atual","Sessão atual","A sua sessão termina quando sai da aplicação."]]},
-  help:{title:"Ajuda",icon:"help",copy:"Informações sobre o serviço Private.",items:[
-    ["Gestor Private","Apoio ao cliente","Contacte o seu Gestor Private para obter informações sobre as suas contas ou marcar uma reunião."],
-    ["Operações","Transferências e cartões","Consulte as transferências em Movimentos e faça a gestão do seu cartão em Cartões."]]},
-  settings:{title:"Definições",icon:"settings",copy:"Preferências da aplicação.",items:[
-    ["Idioma","Português (Portugal)","A interface e as datas são apresentadas em português europeu."],
-    ["Moeda","Euro (EUR)","Os saldos e movimentos são apresentados em euros."]]}
-};
-const names = {transfer:"Transferir", mb:"MB WAY", state:"Pagamentos ao Estado"};
-let screen = "home", selectedMonth = 10, masked = false, unread = true;
-let locked = false, contactless = true, monthlyLimit = 2000000;
-let paymentMode = "transfer", paymentStage = "form", draft = {};
-let profilePage = "", lastFocus = null, pinLength = 0, unlocking = false;
+ledger.forEach((t,i)=>t.id="K"+String(261100+i));
 
-function money(cents, signed = false) {
-  const sign = cents < 0 ? "−" : signed && cents > 0 ? "+" : "";
-  const parts = decimal.formatToParts(Math.abs(cents) / 100);
-  const number = parts.map(part => part.type === "group" ? "." : part.value).join("");
-  const [whole, fraction] = number.split(",");
-  return `${sign}${whole.replace(/\B(?=(\d{3})+(?!\d))/g,".")},${fraction} €`;
+const archive=[
+  {fs:584260,ta:328818,ec:295340,un:572681,sp:39763},
+  {sc:468625,ma:135628,un:425866,ra:94601,ga:123850},
+  {em:1052680,he:701860,be:221140,un:189920,br:53333},
+  {ta:499486,fs:458290,co:121423,un:530866,sa:62024},
+  {sc:1181726,lv:892218,un:896245,di:243881,cu:131602}
+];
+const positions=[
+  ["Vanguard FTSE All-World UCITS ETF","VWCE · ETF global",214886532,3126410,"IE00BK5BQT80"],
+  ["iShares Core Global Aggregate Bond","AGGH · ETF de obrigações",118472380,-284625,"IE00BDBRDM35"],
+  ["ASML Holding","ASML · Ações",34628640,407185,"NL0010273215"],
+  ["LVMH","MC · Ações",26891490,-198260,"FR0000121014"]
+];
+const notices=[
+  ["down","Transferência recebida","3 dez. · 09:00","O crédito da Álvares Holding está disponível na Conta Private.","fo"],
+  ["file","Extrato de novembro disponível","1 dez. · 08:00","O extrato da Conta Private referente a novembro de 2026 está disponível.","statement"],
+  ["card","Compra de valor elevado","28 nov. · 16:23","Foi autorizada uma operação de cartão em Torres Joalheiros · Rolex.","ro"]
+];
+
+const readPrefs=()=>{try{return JSON.parse(localStorage.getItem("keystone-private-v1"))||{}}catch{return {}}};
+const prefs={hidden:false,frozen:false,contact:true,online:true,atm:true,alerts:true,limit:12000000,read:[],orders:[],...readPrefs()};
+function save(){try{localStorage.setItem("keystone-private-v1",JSON.stringify(prefs))}catch{}}
+let stack=[],pin=0,loading=false,toastTimer,focusBefore,month=10,draft={};
+const state=()=>stack.at(-1);
+const main=$("main"),dialog=$("dialog");
+
+const btn=(a,t,cls="link",extra="")=>`<button type="button" class="${cls}" data-act="${a}" ${extra}>${t}</button>`;
+const glyph=n=>`<span class="glyph">${icon(n)}</span>`;
+const copy=(t,s)=>`<span class="copy"><strong>${t}</strong>${s?`<span class="sub">${s}</span>`:""}</span>`;
+const row=(a,n,t,s="",tail="")=>btn(a,`${glyph(n)}${copy(t,s)}<span class="tail">${tail}</span>${icon("arrow","chev")}`,"row");
+const section=(title,body,action="")=>`<section class="section"><div class="section-head"><h2>${title}</h2>${action}</div>${body}</section>`;
+const heading=(title,caption="")=>`<div class="heading"><h1>${title}</h1>${caption?`<p class="caption">${caption}</p>`:""}</div>`;
+const facts=items=>`<dl class="facts">${items.map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join("")}</dl>`;
+const badge=()=>'<span class="badge">Novo</span>';
+const accountRows=()=>accounts.map((a,i)=>row("account:"+i,i?"save":"bank",a.name,a.kind+" · •• "+a.last,cash(a.balance))).join("");
+const txs=()=>[...prefs.orders.map(order=>({...order,day:today})),...ledger].sort((a,b)=>(b.day+b.time).localeCompare(a.day+a.time));
+
+function txRow(t){
+  const [name,category]=merchants[t.key];
+  const [label,g]=groups[category];
+  return row("tx:"+t.id,g,esc(t.name||name),t.time+" · "+(t.status||label),`<span class="${t.c>0?"pos":""}">${cash(t.c,true)}</span>`);
 }
-function amount(cents, signed = false) {
-  return `<span class="amount">${masked ? '<span aria-label="Montante oculto">••••••</span>' : money(cents,signed)}</span>`;
+function movementList(items){
+  let day="";
+  return items.map(t=>{
+    const label=t.day!==day?`<h2 class="day">${dayLabel(t.day)}</h2>`:"";
+    day=t.day;
+    return label+txRow(t);
+  }).join("")||'<p class="caption">Sem movimentos para esta seleção.</p>';
 }
-function tile(name, color = "") { return `<span class="tile ${color}">${icon(name)}</span>`; }
-function row(action, glyph, title, sub = "", trailing = "") {
-  return `<button type="button" class="action-row" data-action="${action}">${tile(glyph)}
-    <span class="row-copy"><span class="row-title">${title}</span>${sub ? `<span class="row-sub" style="display:block">${sub}</span>` : ""}</span>
-    ${trailing}${icon("chevron","chev")}</button>`;
-}
-function heading(title, sub = "") {
-  return `<div class="page-title"><h1>${title}</h1>${sub ? `<p class="subtitle">${sub}</p>` : ""}</div>`;
-}
-function back(label, action) {
-  return `<button type="button" class="back" data-action="${action}">${icon("back")}${label}</button>`;
-}
-function txRow(transaction) {
-  const [, index, cents, time] = transaction;
-  const [merchant, key] = merchants[index];
-  const [category, glyph, color] = categories[key];
-  return `<div class="tx">${tile(glyph,color)}<div class="row-copy">
-    <div class="row-title">${merchant}</div><div class="row-sub">${category}</div></div>
-    <div class="row-right${cents > 0 ? " credit" : ""}">${amount(cents,true)}<div class="row-sub num">${time}</div></div></div>`;
-}
-function dayLabel(day) {
-  if (day === 0) return "Hoje";
-  if (day === 1) return "Ontem";
-  return dateFormat.format(new Date(demoDate - day * dayLength));
-}
-function home() {
-  const quicks = [["pay-transfer","send","Transferir"],["pay-options","receipt","Pagamentos"],
-    ["pay-mb","phone","MB Way"],["deposit","deposit","Depositar"]];
-  return `<p class="eyebrow">Área Private</p><h1>Olá, Caetano</h1>
-    <section class="hero" aria-label="Património total">
-      <div class="hero-label">Património total</div><div>${amount(1432289422)}</div>
-      <button type="button" class="icon-button eye" data-action="mask" aria-label="${masked ? "Mostrar montantes" : "Ocultar montantes"}" aria-pressed="${masked}">${icon(masked ? "eye-off" : "eye")}</button>
-      <p class="hero-foot">Saldo consolidado · EUR</p>
+function home(){
+  const actions=[["transfer","send","Transferir"],["mb","phone","MB Way"],["stat","chart","Estatísticas"],["portfolio","growth","Investimentos"]];
+  return `<p class="eyebrow gold">Keystone Private · Desde 2019</p><h1 class="greeting">Olá, Caetano Álvares</h1>
+    <section class="hero" aria-label="Património total">${mark("watermark")}
+      <div class="hero-top"><h2 class="eyebrow">Património total</h2>
+      ${btn("mask",icon(prefs.hidden?"hide":"eye"),"icon-btn",`aria-label="${prefs.hidden?"Mostrar":"Ocultar"} saldos" aria-pressed="${prefs.hidden}"`)}</div>
+      <p class="figure gold">${cash(total)}</p>
+      <p class="hero-foot"><span>Saldo consolidado de 2 contas</span><span>EUR</span></p>
     </section>
-    <div class="quicks">${quicks.map(([action,glyph,label]) => `<button type="button" class="quick" data-action="${action}"><span>${icon(glyph)}</span><span>${label}</span></button>`).join("")}</div>
-    <div class="section-head"><h2>Contas</h2></div>
-    <div class="panel">${row("private-account","wallet","Conta Private","****7842",amount(1420911487))}
-      ${row("savings","save","Conta Poupança+","Poupança à ordem",amount(11377935))}</div>
-    <button type="button" class="panel action-row teaser" data-action="tab-stats">
-      <span class="row-copy"><span class="row-title">Gastos por mês</span><span class="row-sub" style="display:block">Dezembro · ${amount(months[11][2])}</span></span>
-      <span class="teaser-chart" aria-hidden="true">${months.slice(-7).map(month => `<i style="height:${Math.max(5,month[2]/9000000*33)}px"></i>`).join("")}</span>${icon("chevron","chev")}
-    </button>
-    <div class="section-head"><h2>Movimentos recentes</h2><button class="link" data-action="tab-activity">Ver todos</button></div>
-    <div class="panel">${transactions.slice(0,4).map(txRow).join("")}</div>`;
+    <div class="quick">${actions.map(([a,g,t])=>btn(a,glyph(g)+t,"")).join("")}</div>
+    ${section("As suas contas",accountRows(),btn("tab:accounts","Ver contas"))}
+    ${section("Movimentos recentes",movementList(txs().slice(0,4)),btn("tab:moves","Ver todos"))}
+    <button class="client row" data-act="manager"><span class="avatar">LM</span>${copy("Leonor Mendonça","A sua gestora Private · Lisboa")}${icon("arrow","chev")}</button>
+    <p class="caption">Última sessão hoje às 03:41</p>`;
 }
-function activity() {
-  const groups = new Map();
-  for (const tx of transactions) {
-    if (!groups.has(tx[0])) groups.set(tx[0], []);
-    groups.get(tx[0]).push(tx);
+function account(i){
+  const a=accounts[i];
+  return heading(a.name,a.kind+" · EUR")+`<p class="eyebrow">Saldo disponível</p><p class="figure gold">${cash(a.balance)}</p>`+
+    facts([["IBAN",a.iban],["BIC / SWIFT","KYSTPTPL"],["Titular","Caetano Álvares"]])+
+    btn("copy:"+i,"Copiar IBAN","secondary")+
+    section("Histórico da conta",movementList(txs().filter(t=>t.account===i)));
+}
+function moves(){
+  return heading("Movimentos","Junho — dezembro de 2026")+`
+    <input id="query" type="search" placeholder="Pesquisar comerciante ou categoria" aria-label="Pesquisar movimentos" autocomplete="off" value="${esc(state().query||"")}">
+    <div class="chips" aria-label="Filtrar movimentos">${["Todos","Saídas","Entradas"].map((t,i)=>btn("filter:"+i,t,"",`aria-pressed="${(state().filter||0)===i}"`)).join("")}</div>
+    <div id="results"></div>`;
+}
+const normalized=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+function results(){
+  const {query="",filter=0}=state(),q=normalized(query.trim());
+  const list=txs().filter(t=>{
+    const [n,k]=merchants[t.key];
+    return (!filter||(filter===1?t.c<0:t.c>0))&&normalized((t.name||n)+" "+groups[k][0]).includes(q);
+  });
+  $("results").innerHTML=movementList(list);
+}
+function details(id){
+  const t=txs().find(item=>item.id===id);
+  if(!t)return;
+  const [name,g,location,method="Cartão de débito · •• 4 821"]=merchants[t.key];
+  sheet(t.name||name,`<p class="figure ${t.c>0?"pos":""}">${cash(t.c,true)}</p>`+
+    facts([["Estado",t.status||"Concluído"],["Data e hora",date(t.day,{dateStyle:"long"})+" · "+t.time],
+      ["Local / comerciante",location],["Categoria",groups[g][0]],["Meio de pagamento",t.method||method],
+      ["Conta",accounts[t.account].name],["Referência",t.ref||"KST-"+t.id.slice(1)],
+      ...(t.note?[["Descrição",esc(t.note)]]:[])]));
+}
+
+const colors=["#d9bf92","#93a9bd","#819f99","#b29d91","#828fa5","#6f797f"];
+function expenses(i){
+  if(i<archive.length)return Object.entries(archive[i]).map(([key,c])=>[key,c]);
+  const sum={};
+  for(const t of ledger){
+    if(Number(t.day.slice(5,7))!==i+1||t.c>=0||t.account!==0)continue;
+    sum[t.key]=(sum[t.key]||0)-t.c;
   }
-  return heading("Movimentos","Conta Private · •••• 7842") +
-    [...groups].map(([day, list]) => `<section><h2 class="date">${dayLabel(day)}</h2><div class="panel">${list.map(txRow).join("")}</div></section>`).join("");
+  return Object.entries(sum);
 }
-function stats() {
-  let offset = 0;
-  const circumference = 2 * Math.PI * 39;
-  const arcs = breakdown.map(([,share,color]) => {
-    const length = circumference * share / 100;
-    const arc = `<circle cx="51" cy="51" r="39" fill="none" stroke="${color}" stroke-width="12" stroke-dasharray="${length - 2.5} ${circumference}" stroke-dashoffset="${-offset}"/>`;
-    offset += length;
+const monthly=monthNames.map((_,i)=>expenses(i).reduce((s,[,c])=>s+c,0));
+function bars(){
+  const grid=[0,3000000,6000000,9000000];
+  const y=c=>126-c/9000000*106;
+  return `<svg class="chart" viewBox="0 0 360 150" role="group" aria-label="Gastos mensais de 2026">
+    ${grid.map(c=>`<path d="M37 ${y(c)}H358" stroke="#ffffff20"/><text x="0" y="${y(c)+3}">${c?c/100000+" mil":"0"}</text>`).join("")}
+    ${monthly.map((c,i)=>{
+      const x=39+i*26.5,active=i===month;
+      return `<g role="button" tabindex="0" data-act="month:${i}" aria-pressed="${active}" aria-label="${monthNames[i]}: ${prefs.hidden?"valor oculto":money(c)}">
+        <rect x="${x-4}" y="7" width="26" height="141" fill="transparent"/>
+        <rect x="${x}" y="${prefs.hidden?125:y(c)}" width="17" height="${prefs.hidden?1:126-y(c)}" rx="1" fill="${active?"#d9bf92":"#536579"}"/>
+        <text x="${x+8.5}" y="143" text-anchor="middle">${monthNames[i].slice(0,3)}</text></g>`;
+    }).join("")}</svg>`;
+}
+function donut(shares){
+  const circumference=2*Math.PI*39;
+  let offset=0;
+  const arcs=shares.map(([,p],i)=>{
+    const part=circumference*p/100;
+    const arc=`<circle cx="50" cy="50" r="39" fill="none" stroke="${colors[i]}" stroke-width="8" stroke-dasharray="${Math.max(0,part-1.6)} ${circumference}" stroke-dashoffset="${-offset}" transform="rotate(-90 50 50)"/>`;
+    offset+=part;
     return arc;
   }).join("");
-  const average = Math.round(months.reduce((sum,month) => sum + month[2],0) / months.length);
-  return heading("Estatísticas","Janeiro a dezembro de 2026") + `
-    <section class="panel chart-panel"><div class="chart-head"><h2>Gastos por mês</h2><span class="row-sub">${months[selectedMonth][1]} 2026</span></div>
-    <div class="chart-value" aria-live="polite">${amount(months[selectedMonth][2])}</div>
-    <div class="chart-wrap"><div class="axis" aria-hidden="true">${["90 mil","60 mil","30 mil","0"].map(value => `<span>${masked ? "·" : value}</span>`).join("")}</div>
-    <div class="plot" role="group" aria-label="Meses de 2026">${months.map(([short,label,cents],index) =>
-      `<button type="button" class="bar" data-action="month-${index}" aria-pressed="${index === selectedMonth}" aria-label="${label}${masked ? "" : `, ${money(cents)}`}"><i style="--height:${masked ? 25 : cents/9000000*100}%"></i><span>${short}</span></button>`).join("")}</div></div>
-    </section>
-    <div class="section-head"><h2>Gastos por categoria</h2></div>
-    <section class="panel donut-panel" aria-label="Distribuição anual de gastos">
-      <p class="row-sub">Distribuição anual</p>
-      <div class="donut-layout"><svg class="donut" viewBox="0 0 102 102" aria-hidden="true">
-        <circle cx="51" cy="51" r="39" fill="none" stroke="
-#283c54" stroke-width="12"/>
-        ${masked ? "" : `<g transform="rotate(-90 51 51)">${arcs}</g>`}
-        <text x="51" y="55" text-anchor="middle" fill="#dbe4f2" font-size="12" font-weight="650">2026</text>
-      </svg><ul class="legend">${breakdown.map(([label,share,color]) => `<li><i style="background:${color}"></i>${label}<span class="num">${masked ? "••" : `${share}%`}</span></li>`).join("")}</ul></div>
-      <div class="average"><span>Média mensal</span><strong>${amount(average)}</strong></div>
-    </section>`;
+  return `<div class="breakdown"><svg viewBox="0 0 100 100" aria-hidden="true">${prefs.hidden?'<circle cx="50" cy="50" r="39" fill="none" stroke="#536579" stroke-width="8"/>':arcs}</svg>
+    <ul class="legend">${shares.map(([name,p],i)=>`<li><span class="swatch" style="background:${colors[i]}"></span>${name}<span>${prefs.hidden?"••":p.toFixed(1).replace(".",",")+" %"}</span></li>`).join("")}</ul></div>`;
 }
-function cards() {
-  return heading("Cartões","Cartão de débito Private") + `
-    <div class="metal" aria-label="Cartão Keystone Private, terminado em 7842">
-      <div class="metal-top">${brand}<p class="private-label">PRIVATE</p></div>
-      <div class="chip-line"><svg class="chip" viewBox="0 0 38 29" aria-hidden="true">
-        <defs><linearGradient id="chip-gold" x2="1" y2="1"><stop stop-color="#f8dda0"/><stop offset="1" stop-color="#99743e"/></linearGradient></defs>
-        <rect x="1" y="1" width="36" height="27" rx="5" fill="url(#chip-gold)" stroke="#d7b87d"/>
-        <path d="M1 10h12l3-4h6l3 4h12M1 19h12l3 4h6l3-4h12M13 10v9m12-9v9M19 1v5m0 17v5" fill="none" stroke="#755830"/>
-      </svg>${icon("wave","contactless")}</div>
-      <div class="card-number num">5329 **** **** 7842</div>
-      <div class="metal-foot"><span>CAETANO ALVARES</span><span class="num"><small>VALIDADE</small>09/29</span>
-      <svg class="scheme" viewBox="0 0 40 26" aria-hidden="true"><path d="M2 20 12 5l10 15H2Zm16 0L28 5l10 15H18Z" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M10 20 20 5l10 15" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></div>
-    </div>
-    <div class="section-head"><h2>Gestão do cartão</h2></div>
-    <div class="panel">${row("card-lock","lock",locked ? "Desbloquear cartão" : "Bloquear cartão",locked ? "Temporariamente bloqueado" : "Cartão ativo")}
-      ${row("card-pin","face","Ver PIN")}${row("card-settings","settings","Definições")}
-      ${row("card-limit","stats","Limite mensal",amount(monthlyLimit))}</div>
-    <div class="section-head"><h2>Movimentos do cartão</h2></div>
-    <div class="panel">${transactions.filter(tx => !["income","transfer","house"].includes(merchants[tx[1]][1])).slice(0,5).map(txRow).join("")}</div>`;
-}
-function more() {
-  if (profilePage) {
-    const page = profile[profilePage];
-    return back("Mais","tab-more") + heading(page.title,page.copy) +
-      `<div class="panel">${page.items.map(([title,sub],index) => row(`detail-${index}`,page.icon,title,sub)).join("")}</div>`;
+function stats(){
+  const items=expenses(month).sort((a,b)=>b[1]-a[1]);
+  const byCategory={};
+  for(const [key,c] of items){
+    const category=groups[merchants[key][1]][2];
+    byCategory[category]=(byCategory[category]||0)+c;
   }
-  return heading("Mais") + `<div class="panel profile"><div class="avatar" aria-hidden="true">CA</div>
-    <div><h2>Caetano Alvares</h2><p class="row-sub">Cliente Private desde 2021</p></div></div>
-    <div class="panel">${Object.entries(profile).map(([id,page]) => row(`profile-${id}`,page.icon,page.title)).join("")}</div>
-    <button class="primary secondary" data-action="logout">Terminar sessão</button>`;
-}
-function paymentOptions() {
-  return `<div class="panel payment-options">${row("pay-transfer","send","Transferência bancária")}
-    ${row("pay-mb","phone","MB WAY")}${row("pay-state","receipt","Pagamentos ao Estado")}</div>`;
-}
-function field(key,label,placeholder,extra = "") {
-  return `<label>${label}<input name="${key}" value="${safe(draft[key] || "")}" placeholder="${placeholder}" ${extra}></label>`;
-}
-function payments() {
-  if (paymentStage === "options") return back("Início","tab-home") + heading("Pagamentos") + paymentOptions();
-  if (paymentStage === "success") return heading("Operação concluída") + `
-    <section class="panel detail success"><svg class="check" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true">
-      <circle cx="32" cy="32" r="28"/><path d="m20 32 8 8 16-17" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      <h2>Operação concluída com sucesso</h2><p>${amount(draft.cents)} · ${safe(draft.target)}</p>
-      <p class="reference">Referência ${safe(draft.reference)}</p><button class="primary" data-action="tab-home">Voltar ao início</button></section>`;
-  if (paymentStage === "review") return back("Editar dados","pay-edit") + heading("Rever operação","Confirme os dados da operação.") + `
-    <section class="panel detail"><dl><div><dt>Operação</dt><dd>${names[paymentMode]}</dd></div>
-      <div><dt>Destino</dt><dd>${safe(draft.target)}</dd></div>
-      ${draft.iban ? `<div><dt>IBAN</dt><dd class="num">${safe(draft.iban)}</dd></div>` : ""}
-      ${draft.description ? `<div><dt>Descrição</dt><dd>${safe(draft.description)}</dd></div>` : ""}
-      <div><dt>Montante</dt><dd>${amount(draft.cents)}</dd></div></dl>
-      <button class="primary" data-action="pay-confirm">Confirmar operação</button></section>`;
-  const targetFields = {
-    transfer:() => field("beneficiary","Beneficiário","Nome do beneficiário","required maxlength='64'") +
-      field("iban","IBAN","PT50 0000 0000 0000 0000 0000 0","required maxlength='42' autocapitalize='characters' spellcheck='false'"),
-    mb:() => field("mobile","Número de telemóvel","9XX XXX XXX","required inputmode='tel' maxlength='16'"),
-    state:() => field("stateRef","Referência de pagamento","000 000 000 000 000","required inputmode='numeric' maxlength='20'")
-  };
-  return back("Pagamentos","pay-options") + heading(names[paymentMode],"Nova operação") + `
-    <form class="panel form" id="payment-form">${targetFields[paymentMode]()}
-      ${field("sum","Montante (€)","0,00","required inputmode='decimal' maxlength='16'")}
-      ${field("description","Descrição","Opcional","maxlength='80'")}
-      <button class="primary" type="submit">Rever operação</button>
-    </form>`;
+  const shares=Object.entries(byCategory).map(([k,c])=>[k,c/monthly[month]*100]).sort((a,b)=>b[1]-a[1]);
+  const delta=month?100*(monthly[month]/monthly[month-1]-1):null;
+  const change=delta===null?"Variação indisponível":(delta>0?"+":"")+delta.toFixed(1).replace(".",",")+" % face a "+monthNames[month-1].toLowerCase();
+  return heading("Estatísticas","Gastos da Conta Private · 2026")+
+    `<p class="eyebrow">${monthNames[month]}${month===11?" · até dia 11":""}</p><p class="figure gold">${cash(monthly[month])}</p>
+    <p class="delta">${prefs.hidden?"Variação oculta":esc(change)}</p>`+bars()+
+    section("Por categoria",donut(shares))+
+    section("Principais comerciantes",items.slice(0,5).map(([key,c])=>`<div class="row">${glyph(groups[merchants[key][1]][1])}${copy(merchants[key][0],groups[merchants[key][1]][0])}<span class="tail">${cash(c)}</span></div>`).join(""));
 }
 
-function render(preserveScroll = false) {
-  const scroll = $("scroll");
-  const previous = scroll.scrollTop;
-  const views = {home,activity,stats,cards,more,payments};
-  const active = screen === "payments" ? "home" : screen;
-  $("top").innerHTML = `${brand}<button type="button" class="icon-button" data-action="profile-notifications" aria-label="${unread ? "Notificações por ler" : "Notificações"}">${icon("bell")}${unread ? '<span class="unread"></span>' : ""}</button>`;
-  $("nav").innerHTML = tabs.map(([id,label,glyph]) => `<button type="button" class="nav-item" data-action="tab-${id}" ${id === active ? 'aria-current="page"' : ""}>${icon(glyph)}<span>${label}</span></button>`).join("");
-  scroll.innerHTML = `<div class="view">${views[screen]()}</div>`;
-  scroll.scrollTop = preserveScroll ? previous : 0;
+function toggle(key,g,title,sub){
+  return btn("toggle:"+key,`${glyph(g)}${copy(title,sub)}<span class="switch" aria-hidden="true"></span>`,"row",`role="switch" aria-label="${title}" aria-checked="${prefs[key]}"`);
 }
-function go(destination) {
-  screen = destination;
-  profilePage = "";
-  render();
-  $("scroll").focus({preventScroll:true});
+function cards(){
+  return heading("Cartões","Débito · Keystone Private Metal")+
+    `<div class="metal" aria-label="Cartão Keystone Private, terminado em 4821">
+      ${mark("watermark")}<div class="card-line"><span class="brand">${mark()} KEYSTONE</span><span class="overline">Private</span></div>
+      <div class="card-line"><svg width="35" height="27" viewBox="0 0 35 27" aria-hidden="true">
+        <rect x="1" y="1" width="33" height="25" rx="4" fill="url(#engraving)"/>
+        <path d="M1 8h10l3-3h7l3 3h10M1 18h10l3 4h7l3-4h10M11 8v10m13-10v10M17 1v4m0 17v4" fill="none" stroke="#705a3d" stroke-width=".8"/>
+      </svg>${icon("wave")}</div>
+      <p class="card-number">•• 4 821</p><div class="card-line card-foot"><span>CAETANO ALVARES</span><span>09/29</span></div></div>
+    <p class="caption ${prefs.frozen?"neg":"pos"}">${prefs.frozen?"Cartão bloqueado temporariamente":"Cartão ativo"}</p>`+
+    section("Controlos do cartão",
+      toggle("contact","wave","Pagamentos contactless","Pagamentos de proximidade")+
+      toggle("online","screen","Pagamentos online","Compras em sites e aplicações")+
+      toggle("atm","cash","Levantamentos","Caixas automáticos")+
+      row("limit","settings","Limite de compras","Por mês",cash(prefs.limit))+
+      row("freeze","lock",prefs.frozen?"Desbloquear cartão":"Bloquear temporariamente","Controlo imediato do cartão"))+
+    section("Carteira digital",row("wallet","phone","Adicionar ao Apple Pay","Carteira no iPhone"))+
+    section("Últimas compras",txs().filter(t=>t.account===0&&t.c<0&&!merchants[t.key][3]).slice(0,3).map(txRow).join(""));
 }
-function payment(mode, stage = "form") {
-  screen = "payments";
-  paymentMode = mode;
-  paymentStage = stage;
-  draft = {};
-  render();
-  $("scroll").focus({preventScroll:true});
+const portfolioValue=positions.reduce
+((s,p)=>s+p[2],0);
+const portfolioChange=positions.reduce((s,p)=>s+p[3],0);
+function portfolio(){
+  return heading("Investimentos","Carteira de títulos · EUR")+
+    `<p class="eyebrow">Valor da carteira</p><p class="figure gold">${cash(portfolioValue)}</p>
+    <p class="caption"><span class="pos">${cash(portfolioChange,true)}</span> de resultado acumulado</p>
+    <p class="caption">Custódia separada. O património total no início corresponde ao saldo das duas contas.</p>`+
+    section("Posições em carteira",positions.map(([name,t,c,p],i)=>row("position:"+i,"growth",name,t,
+      `${cash(c)}<br><span class="${p<0?"neg":"pos"}">${cash(p,true)}</span>`)).join(""));
 }
-function openSheet(title, body, action = "", label = "Concluído") {
-  if ($("overlay").hidden) lastFocus = document.activeElement;
-  $("sheet-title").textContent = title;
-  $("sheet-body").innerHTML = body;
-  $("sheet-actions").innerHTML = `<button type="button" class="primary" data-action="${action || "sheet-close"}">${label}</button>`;
-  $("overlay").hidden = false;
-  $("shell").inert = true;
-  $("close-sheet").focus();
+function more(){
+  return heading("Mais")+`<div class="row"><span class="avatar">CA</span>${copy("Caetano Álvares","Cliente Keystone Private desde 2019")}</div>`+
+    section("Relação Private",row("manager","phone","Leonor Mendonça","Gestora de conta · Lisboa")+
+      row("portfolio","growth","Investimentos","Carteira de títulos")+
+      row("stat","chart","Estatísticas","Gastos por mês e categoria"))+
+    section("Preferências e apoio",row("notifications","bell","Notificações","Alertas e atividade",notices.some((_,i)=>!prefs.read.includes(i))?badge():"")+
+      row("security","lock","Segurança","Acesso e sessões")+row("settings","settings","Definições","Privacidade e alertas")+
+      row("support","help","Ajuda e suporte","Contactos e informações"))+
+    `<p class="caption">Última sessão hoje às 03:41</p><div class="section">${btn("logout","Terminar sessão","secondary")}</div>`;
 }
-function closeSheet(restore = true) {
-  $("overlay").hidden = true;
-  $("shell").inert = false;
-  if (restore && lastFocus?.isConnected) lastFocus.focus();
+function notifications(){
+  return heading("Notificações","Atividade das suas contas")+
+    notices.map(([g,title,time],i)=>row("notice:"+i,g,title,time,prefs.read.includes(i)?"":badge())).join("");
 }
-function cardUpdate(action, update) {
-  update();
-  closeSheet(false);
+function settings(){
+  return heading("Definições","Preferências neste dispositivo")+
+    toggle("alerts","bell","Indicador de alertas","Mostrar avisos por ler no início")+
+    toggle("hidden","eye","Ocultar montantes","Aplicar aos ecrãs de consulta")+
+    facts([["Idioma","Português (Portugal)"],["Moeda","Euro (EUR)"]]);
+}
+function security(){
+  return heading("Segurança","Acesso e sessões")+
+    facts([["Acesso","PIN de seis dígitos ou Face ID"],["Dispositivo","Este dispositivo"],["Última sessão","Hoje às 03:41"]])+
+    btn("logout","Terminar sessão","secondary");
+}
+function support(){
+  return heading("Ajuda e suporte")+
+    row("manager","phone","Contactar a sua gestora","Dias úteis · 09:00–18:00")+
+    row("install","phone","Instalar a aplicação","Adicionar ao ecrã principal")+
+    row("security","lock","Acesso à conta","PIN, Face ID e sessão");
+}
+function manager(){
+  return heading("A sua gestora Private")+`<div class="row"><span class="avatar">LM</span>${copy("Leonor Mendonça","Gestora de conta · Lisboa")}</div>`+
+    facts([["Horário","Dias úteis, 09:00–18:00"],["Email","leonor.mendonca@keystone.example"]])+
+    btn("manager-email","Copiar email","secondary");
+}
+
+const field=(name,label,attrs)=>`<label class="field">${label}<input name="${name}" ${attrs}></label>`;
+const form=(kind,body,label)=>`<form data-form="${kind}" novalidate>${body}<p class="error" role="alert"></p><button class="primary">${label}</button></form>`;
+function parseAmount(value){
+  const s=value.trim().replace(/[\s\u00a0]/g,"");
+  if(!/^(?:\d+(?:[,.]\d{1,2})?|\d{1,3}(?:\.\d{3})+(?:,\d{1,2})?)$/.test(s))return NaN;
+  const [whole,fraction=""]=s.replace(/\.(?=\d{3}(?:\.|,|$))/g,"").split(/[,.]/);
+  return Number(whole)*100+Number(fraction.padEnd(2,"0"));
+}
+const execution=()=>draft.mb?"Após validação MB Way":"14 de dezembro de 2026";
+const remaining=()=>accounts[0].balance+prefs.orders.reduce((s,t)=>s+t.c,0);
+function transfer(){
+  const mb=draft.mb;
+  const title=mb?"MB Way":"Transferir";
+  if(state().page==="success"){
+    return `<div class="success"><svg viewBox="0 0 60 60" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="30" cy="30" r="28"/><path d="m20 31 7 7 14-16"/></svg>
+      <h1>${mb?"Pedido registado":"Transferência agendada"}</h1>
+      <p class="caption">${mb?"A aguardar validação MB Way.":"A ordem será executada no próximo dia útil."}</p></div>`+
+      facts([["Montante",money(draft.c)],["Destinatário",people[draft.person][0]],["Referência",draft.ref]])+
+      btn("done","Voltar a movimentos","primary");
+  }
+  if(state().page==="beneficiary"){
+    return heading(title,"1 de 3 · Escolher destinatário")+
+      people.map(([name,i,p],n)=>row("person:"+n,mb?"phone":"bank",name,mb?"+351 "+p:i)).join("");
+  }
+  const [name,i,p]=people[draft.person];
+  const target=mb?"+351 "+p:i;
+  if(state().page==="review"){
+    return heading(title,"3 de 3 · Rever operação")+
+      `<p class="figure gold">${money(draft.c)}</p>`+
+      facts([["Destinatário",name],[mb?"Telemóvel":"IBAN",target],["Conta de origem","Conta Private · •• 7842"],
+        ["Descrição",esc(draft.note||"—")],["Execução",execution()],["Comissão","0,00 €"]])+
+      btn("confirm",mb?"Confirmar pedido":"Agendar transferência","primary");
+  }
+  return heading(title,"2 de 3 · Montante e descrição")+
+    `<div class="row">${glyph(mb?"phone":"bank")}${copy(name,target)}</div>`+
+    form("transfer",field("amount","Montante (€)",`inputmode="decimal" placeholder="0,00" maxlength="17" value="${esc(draft.raw||"")}"`)+
+      field("note","Descrição (opcional)",`placeholder="Motivo da transferência" maxlength="80" value="${esc(draft.note||"")}"`),"Rever operação");
+}
+
+const pages={
+  home,accounts:()=>heading("Contas","Contas em euros · 2 contas")+accountRows(),
+  account:()=>account(state().arg),moves,cards,more,stat:stats,portfolio,notifications,settings,security,support,manager,
+  beneficiary:transfer,amount:transfer,review:transfer,success:transfer
+};
+function chrome(){
+  const active=state().tab;
+  const alert=prefs.alerts&&notices.some((_,i)=>!prefs.read.includes(i));
+  $("top").innerHTML=btn("tab:home",mark()+"KEYSTONE","brand",'aria-label="Keystone, início"')+
+    btn("notifications",icon("bell")+(alert?'<span class="dot"></span>':""),"icon-btn",`aria-label="Notificações${alert?", avisos por ler":""}"`);
+  $("nav").innerHTML=tabs.map(([id,g,t])=>btn("tab:"+id,icon(g)+t,"",id===active?'aria-current="page"':"")).join("");
+}
+function render(focus=false){
+  const current=state();
+  chrome();
+  main.innerHTML=`<div class="view">${stack.length>1&&current.page!=="success"?btn("back",icon("back")+"Voltar","back"):""}${pages[current.page]()}</div>`;
+  if(current.page==="moves")results();
+  main.scrollTop=current.scroll||0;
+  $("top").classList.toggle("scrolled",main.scrollTop>1);
+  if(focus)main.focus({preventScroll:true});
+}
+function push(page,arg){
+  if(page===state().page&&arg===state().arg)return;
+  state().scroll=main.scrollTop;
+  stack.push({page,arg,tab:state().tab});
   render(true);
-  $("scroll").querySelector(`[data-action="${action}"]`)?.focus({preventScroll:true});
 }
-function referenceNumber() {
-  return `KS26-${String(Math.floor(100000 + Math.random() * 900000))}`;
+function tab(page){
+  stack=[{page,tab:page}];
+  render(true);
 }
-function handleAction(action) {
-  if (action.startsWith("tab-")) return go(action.slice(4));
-  if (action.startsWith("month-")) {
-    if (masked) return;
-    selectedMonth = Number(action.slice(6));
-    render(true);
-    $("scroll").querySelector(`[data-action="${action}
-"]`).focus({preventScroll:true});
-    return;
-  }
-  if (action.startsWith("profile-")) {
-    profilePage = action.slice(8);
-    if (profilePage === "notifications") unread = false;
-    screen = "more";
-    render();
-    $("scroll").focus({preventScroll:true});
-    return;
-  }
-  if (action.startsWith("detail-")) {
-    const [title,,copy,cents] = profile[profilePage].items[Number(action.slice(7))];
-    return openSheet(title, `<p>${copy}${cents ? ` ${amount(cents,true)}` : ""}</p>`);
-  }
-  switch (action) {
-    case "mask":
-      masked = !masked;
-      render(true);
-      $("scroll").querySelector('[data-action="mask"]').focus({preventScroll:true});
-      break;
-    case "pay-transfer": payment("transfer"); break;
-    case "pay-options": payment("transfer","options"); break;
-    case "pay-mb": payment("mb"); break;
-    case "pay-state": payment("state"); break;
-    case "pay-edit":
-      paymentStage = "form";
-      render();
-      $("payment-form").querySelector("input").focus({preventScroll:true});
-      break;
-    case "pay-confirm":
-      draft.reference = referenceNumber();
-      paymentStage = "success";
-      render();
-      $("scroll").focus({preventScroll:true});
-      break;
-    case "private-account": openSheet("Conta Private",`<p>Conta à ordem · •••• 7842</p><p>Saldo disponível ${amount(1420911487)}</p>`); break;
-    case "savings": openSheet("Conta Poupança+",`<p>Poupança à ordem</p><p>Saldo disponível ${amount(11377935)}</p>`); break;
-    case "deposit": openSheet("Depositar","<p>Para depositar um cheque, apresente-o no balcão com a sua identificação e indique a conta de destino. Este ecrã é informativo.</p>"); break;
-    case "card-lock":
-      openSheet(locked ? "Desbloquear cartão" : "Bloquear cartão",
-        locked ? "<p>Reative os pagamentos e levantamentos do cartão •••• 7842.</p>" :
-        "<p>Suspenda temporariamente os pagamentos e levantamentos do cartão •••• 7842.</p>",
-        "toggle-lock",locked ? "Desbloquear" : "Bloquear");
-      break;
-    case "toggle-lock": cardUpdate("card-lock",() => { locked = !locked; }); break;
-    case "card-pin": openSheet("PIN do cartão",'<p class="reference">4826</p><p>Cartão terminado em 7842</p>'); break;
-    case "card-settings":
-      openSheet("Definições do cartão",`<p>Pagamentos por aproximação ${contactless ? "ativos" : "desativados"}.</p>`,
-        "toggle-contactless",contactless ? "Desativar aproximação" : "Ativar aproximação");
-      break;
-    case "toggle-contactless": cardUpdate("card-settings",() => { contactless = !contactless; }); break;
-    case "card-limit":
-      openSheet("Limite mensal",`<p>Limite atual ${amount(monthlyLimit)}</p><p>Limite alternativo ${amount(monthlyLimit === 2000000 ? 3000000 : 2000000)}</p>`,
-        masked ? "" : "toggle-limit",masked ? "Concluído" : "Aplicar limite alternativo");
-      break;
-    case "toggle-limit": cardUpdate("card-limit",() => { monthlyLimit = monthlyLimit === 2000000 ? 3000000 : 2000000; }); break;
-    case "sheet-close": closeSheet(); break;
-    case "logout":
-      $("shell").hidden = true;
-      $("login").hidden = false;
-      pinLength = 0;
-      unlocking = false;
-      draft = {};
-      updatePin();
-      $("face").focus();
-      break;
-  }
-}
-
-function updatePin() {
-  $("dots").innerHTML = Array.from({length:6},(_,index) => `<span class="dot${index < pinLength ? " filled" : ""}" aria-hidden="true"></span>`).join("");
-  $("dots").classList.toggle("unlocking",unlocking);
-  $("dots").setAttribute("aria-label",`${pinLength} de 6 dígitos`);
-  $("pin-label").textContent = unlocking ? "A desbloquear…" : "Introduza o PIN";
-}
-function unlock() {
-  if (unlocking) return;
-  pinLength = 6;
-  unlocking = true;
-  updatePin();
-  setTimeout(() => {
-    $("login").hidden = true;
-    $("shell").hidden = false;
-    go("home");
-  },400);
-}
-function inputPin(erase) {
-  if (unlocking) return;
-  pinLength = Math.max(0,pinLength + (erase ? -1 : 1));
-  if (pinLength === 6) unlock();
-  else updatePin();
-}
-
-$("face").innerHTML = `${icon("i-face")} Desbloquear com Face ID`;
-$("close-sheet").innerHTML = icon("close");
-$("pad").innerHTML = [..."123456789"].map(digit => `<button type="button" class="key" data-pin="${digit}">${digit}</button>`).join("") +
-  `<span aria-hidden="true"></span><button type="button" class="key" data-pin="0">0</button>
-  <button type="button" class="key delete" data-pin="erase" aria-label="Apagar dígito">${icon("erase")}</button>`;
-updatePin();
-$("face").addEventListener("click",unlock);
-$("close-sheet").addEventListener("click",() => closeSheet());
-$("overlay").addEventListener("click",event => { if (event.target === $("overlay")) closeSheet(); });
-document.addEventListener("click",event => {
-  const key = event.target.closest("[data-pin]");
-  if (key) inputPin(key.dataset.pin === "erase");
-  const button = event.target.closest("[data-action]");
-  if (button) handleAction(button.dataset.action);
-});
-document.addEventListener("keydown",event => {
-  if (!$("overlay").hidden) {
-    if (event.key === "Escape") closeSheet();
-    if (event.key === "Tab") {
-      const first = $("close-sheet"), last = $("sheet-actions").querySelector("button");
-      if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
-      if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
-    }
-    return;
-  }
-  if ($("login").hidden || event.ctrlKey || event.metaKey || event.altKey) return;
-  if (/^\d$/.test(event.key) || event.key === "Backspace") {
-    event.preventDefault();
-    inputPin(event.key === "Backspace");
-  }
-});
-document.addEventListener("input",event => {
-  if (event.target.form?.id === "payment-form") event.target.setCustomValidity("");
-});
-document.addEventListener("submit",event => {
-  const form = event.target;
-  if (form.id !== "payment-form") return;
-  event.preventDefault();
-  draft = Object.fromEntries([...new FormData(form)].map(([key,value]) => [key,value.trim()]));
-  const invalid = (name,message) => {
-    const field = form.elements.namedItem(name);
-    field.setCustomValidity(message);
-    field.reportValidity();
-  };
-  if (paymentMode === "transfer") {
-    const iban = draft.iban.replace(/\s+/g,"").toUpperCase();
-    if (!draft.beneficiary) return invalid("beneficiary","Indique o nome do beneficiário.");
-    if (!/^(?:PT\d{23}|(?!PT)[A-Z]{2}\d{2}[A-Z0-9]{11,30})$/.test(iban)) {
-      return invalid("iban","Introduza um IBAN com formato válido. Um IBAN português tem 25 caracteres.");
-    }
-    draft.iban = iban.match(/.{1,4}/g).join(" ");
-    draft.target = draft.beneficiary;
-  } else if (paymentMode === "mb") {
-    const mobile = draft.mobile.replace(/\s+/g,"");
-    if (!/^(?:\+351)?9\d{8}$/.test(mobile)) return invalid("mobile","Introduza um número de telemóvel português.");
-    draft.target = mobile;
-  } else {
-    const stateRef = draft.stateRef.replace(/\s+/g,"");
-    if (!/^\d{15}$/.test(stateRef)) return invalid("stateRef","Introduza os 15 dígitos da referência.");
-    draft.target = stateRef.match(/.{3}/g).join(" ");
-  }
-  const compact = draft.sum.replace(/\s+/g,"");
-  const normalized = compact.includes(",") ? compact.replace(/\./g,"").replace(",",".") : compact;
-  const cents = Math.round(Number(normalized) * 100);
-  if (!/^\d+(?:\.\d{1,2})?$/.test(normalized) || !Number.isSafeInteger(cents) || cents < 1) {
-    return invalid("sum","Introduza um montante superior a zero, com até duas casas decimais.");
-  }
-  draft.cents = cents;
-  paymentStage = "review";
+function update(){
+  state().scroll=main.scrollTop;
   render();
-  $("scroll").focus({preventScroll:true});
+}
+function sheet(title,body){
+  if(!dialog.open)focusBefore=document.activeElement;
+  $("dialogTitle").textContent=title;
+  $("dialogBody").innerHTML=body;
+  if(!dialog.open)dialog.showModal();
+  dialog.scrollTop=0;
+}
+dialog.addEventListener("close",()=>{if(focusBefore?.isConnected)focusBefore.focus();else main.focus({preventScroll:true})});
+dialog.addEventListener("click",e=>{if(e.target===dialog&&e.clientY<dialog.getBoundingClientRect().top)dialog.close()});
+function toast(message){
+  clearTimeout(toastTimer);
+  $("toast").textContent=message;
+  $("toast").hidden=false;
+  toastTimer=setTimeout(()=>$("toast").hidden=true,2400);
+}
+async function clipboard(value,message){
+  try{await navigator.clipboard.writeText(value);toast(message)}
+  catch{
+    sheet("Copiar dados",`<label class="field">Selecione o texto para copiar<input id="copyText" readonly value="${esc(value)}"></label>`);
+    $("copyText").select();
+  }
+}
+function drawPin(){
+  $("pinDots").innerHTML=Array.from({length:6},(_,i)=>`<i class="${i<pin?"filled":""}"></i>`).join("");
+  $("pinDots").setAttribute("aria-label",pin+" de 6 dígitos");
+}
+function unlock(){
+  if(loading||$("login").hidden)return;
+  loading=true;
+  $("login").hidden=true;
+  $("shell").hidden=false;
+  stack=[{page:"home",tab:"home"}];
+  chrome();
+  main.setAttribute("aria-busy","true");
+  main.innerHTML='<div role="status" aria-label="A carregar"><div class="skeleton" style="width:39%"></div><div class="skeleton" style="width:62%"></div><div class="skeleton big"></div><div class="skeleton"></div><div class="skeleton" style="width:75%"></div></div>';
+  setTimeout(()=>{loading=false;main.removeAttribute("aria-busy");render(true)},matchMedia("(prefers-reduced-motion: reduce)").matches?40:360);
+}
+function pinKey(key){
+  pin=key==="erase"?Math.max(0,pin-1):Math.min(6,pin+1);
+  drawPin();
+  if(pin===6)unlock();
+}
+function lock(){
+  $("shell").hidden=true;
+  $("toast").hidden=true;
+  $("login").hidden=false;
+  pin=0;
+  draft={};
+  drawPin();
+  $("faceLogin").focus();
+}
+function confirmTransfer(){
+  if(state().page!=="review")return;
+  if(draft.c>remaining()){toast("Saldo disponível insuficiente.");return}
+  const id="O"+Date.now().toString(36).toUpperCase()+prefs.orders.length.toString(36).toUpperCase();
+  draft.ref="KST-"+id.slice(1);
+  prefs.orders.unshift({id,ref:draft.ref,key:"gf",name:(draft.mb?"Trfr MB Way p/ ":"Trfr agendada p/ ")+people[draft.person][0],
+    time:"11:48",account:0,c:-draft.c,status:draft.mb?"A aguardar validação":"Agendada",method:draft.mb?"MB Way":"Transferência SEPA",note:draft.note});
+  save();
+  push("success");
+}
+
+const info=(title,text)=>sheet(title,`<p class="caption">${text}</p>`);
+function action(raw){
+  const [a,k]=raw.split(":");
+  if(a==="pin"){pinKey(k);return}
+  if(a==="unlock"){unlock();return}
+  if(a==="close"){dialog.close();return}
+  if(loading||$("shell").hidden)return;
+  if(a==="tab"){tab(k);return}
+  if(a==="account"){push(a,Number(k));return}
+  if(a==="tx"){details(k);return}
+  if(a==="filter"){
+    state().filter=Number(k);
+    document.querySelectorAll("[data-act^='filter:']").forEach(el=>el.setAttribute("aria-pressed",String(el.dataset.act===raw)));
+    results();
+    return;
+  }
+  if(a==="month"){month=Number(k);update();main.querySelector(`[data-act="${raw}"]`).focus({preventScroll:true});return}
+  if(a==="copy"){clipboard(accounts[k].iban,"IBAN copiado");return}
+  if(a==="toggle"||a==="mask"){
+    const key=k||"hidden";
+    prefs[key]=!prefs[key];save();update();main.querySelector(`[data-act="${raw}"]`)?.focus({preventScroll:true});
+    return;
+  }
+  if(a==="position"){
+    const [name,t,c,p,isin]=positions[k];
+    sheet(name,facts([["Instrumento",t],["ISIN",isin],["Valor de mercado",cash(c)],["Resultado",cash(p,true)]]));
+    return;
+  }
+  if(a==="notice"){
+    const i=Number(k),[,title,time,message,target]=notices[i];
+    if(!prefs.read.includes(i))prefs.read.push(i);
+    save();update();
+    main.querySelector(`[data-act="${raw}"]`).focus({preventScroll:true});
+    sheet(title,`<p class="overline">${time}</p><p class="caption">${message}</p><div class="section">${btn("notice-go:"+target,"Consultar","secondary")}</div>`);
+    return;
+  }
+  if(a==="notice-go"){
+    if(k==="statement"){
+      const period=ledger.filter(t=>t.account===0&&t.day.startsWith("2026-11"));
+      const credits=period.reduce((sum,t)=>sum+Math.max(0,t.c),0);
+      sheet("Extrato de novembro",facts([["Conta","Conta Private · •• 7842"],["Período","1 a 30 de novembro de 2026"],
+        ["Movimentos",period.length],["Total de débitos",cash(monthly[10])],["Total de créditos",cash(credits)]]));
+    }else{
+      const t=ledger.find(item=>item.key===k);
+      if(t)details(t.id);
+    }
+    $("dismiss").focus();
+    return;
+  }
+  switch(a){
+    case "back":if(stack.length>1){stack.pop();render(true)}break;
+    case "transfer":case "mb":draft={mb:a==="mb"};push("beneficiary");break;
+    case "person":draft.person=Number(k);push("amount");break;
+    case "confirm":confirmTransfer();break;
+    case "done":tab("moves");break;
+
+    case "freeze":
+      sheet(prefs.frozen?"Desbloquear cartão":"Bloquear cartão",
+        `<p class="caption">${prefs.frozen?"Os controlos definidos para o cartão voltam a aplicar-se.":"Suspenda novas compras e levantamentos até desbloquear o cartão."}</p>
+        <div class="section">${btn("freeze-save","Confirmar","primary")}</div>`);break;
+    case "freeze-save":
+      prefs.frozen=!prefs.frozen;save();dialog.close();update();toast(prefs.frozen?"Cartão bloqueado":"Cartão desbloqueado");break;
+    case "limit":
+      sheet("Limite mensal",form("limit",
+        field("amount","Limite de compras (€)",`inputmode="decimal" maxlength="13" value="${money(prefs.limit).slice(0,-2)}"`),"Guardar limite"));break;
+    case "wallet":
+      info("Adicionar ao Apple Pay","No iPhone, abra a app Carteira, toque em «+» e escolha «Cartão de débito ou crédito». A adição depende de validação pelo emissor.");break;
+    case "install":
+      info("Instalar Keystone","Abra a aplicação através de HTTPS. No Safari, escolha «Adicionar ao ecrã principal» no menu Partilhar. Nos navegadores compatíveis, procure «Instalar aplicação» no menu.");break;
+    case "manager-email":clipboard("leonor.mendonca@keystone.example","Email copiado");break;
+    case "logout":lock();break;
+    default:if(Object.hasOwn(pages,a))push(a);
+  }
+}
+document.addEventListener("click",e=>{
+  const target=e.target.closest("[data-act]");
+  if(target)action(target.dataset.act);
 });
+document.addEventListener("keydown",e=>{
+  const target=e.target.closest?.("g[data-act]");
+  if(target&&(e.key===" "||e.key==="Enter")){e.preventDefault();action(target.dataset.act);return}
+  if($("login").hidden||dialog.open||e.altKey||e.ctrlKey||e.metaKey||e.repeat)return;
+  if(/^\d$/.test(e.key)||e.key==="Backspace"){e.preventDefault();pinKey(e.key==="Backspace"?"erase":e.key)}
+});
+main.addEventListener("scroll",()=>$("top").classList.toggle("scrolled",main.scrollTop>1),{passive:true});
+main.addEventListener("input",e=>{
+  if(e.target.id==="query"){state().query=e.target.value;results()}
+  if(state().page==="amount"){
+    if(e.target.name==="amount")draft.raw=e.target.value;
+    if(e.target.name==="note")draft.note=e.target.value;
+  }
+});
+document.addEventListener("submit",e=>{
+  const formEl=e.target,kind=formEl.dataset.form;
+  if(!kind)return;
+  e.preventDefault();
+  const value=formEl.elements.amount.value,c=parseAmount(value);
+  let error="";
+  if(!Number.isSafeInteger(c)||c<=0)error="Introduza um montante válido, em euros.";
+  else if(kind==="limit"&&(c<10000||c>25000000))error="Escolha um limite entre 100,00 € e 250.000,00 €.";
+  else if(kind==="transfer"&&c>remaining())error="O montante excede o saldo disponível para novas ordens.";
+  else if(kind==="transfer"&&draft.mb&&c>200000)error="O limite por operação MB Way é de 2.000,00 €.";
+  const input=formEl.elements.amount;
+  formEl.querySelector(".error").textContent=error;
+  if(error){input.setAttribute("aria-invalid","true");input.focus();return}
+  if(kind==="limit"){
+    prefs.limit=c;save();dialog.close();update();toast("Limite mensal atualizado");
+  }else if(state().page==="amount"){
+    draft.raw=value;draft.c=c;draft.note=formEl.elements.note.value.trim();push("review");
+  }
+});
+$("faceLogin").insertAdjacentHTML("afterbegin",icon("face"));
+$("dismiss").innerHTML=icon("close");
+$("pinPad").innerHTML=[1,2,3,4,5,6,7,8,9,"",0,"erase"].map(key=>key===""?"<span></span>":
+  btn("pin:"+key,key==="erase"?icon("erase"):key,"",key==="erase"?'aria-label="Apagar último dígito"':"")).join("");
+drawPin();
+
+function manifest(icons){
+  $("manifest").href="data:application/manifest+json,"+encodeURIComponent(JSON.stringify({
+    id:location.pathname,name:"Keystone Private Banking",short_name:"Keystone",lang:"pt-PT",
+    display:"standalone",start_url:location.href.split(/[?#]/)[0],scope:new URL(".",location.href).href,
+    background_color:"#071120",theme_color:"#071120",icons
+  }));
+}
+const favicon=$("favicon").href;
+$("touchIcon").href=favicon;
+manifest([{src:favicon,sizes:"any",type:"image/svg+xml"}]);
+const appIcon=new Image();
+appIcon.onload=()=>{
+  const canvas=document.createElement("canvas"),ctx=canvas.getContext("2d");
+  if(!ctx)return;
+  const icons=[180,192,512].map(size=>{
+    canvas.width=canvas.height=size;
+    ctx.fillStyle="#071120";ctx.fillRect(0,0,size,size);
+    ctx.drawImage(appIcon,0,0,size,size);
+    return {src:canvas.toDataURL("image/png"),sizes:size+"x"+size,type:"image/png"};
+  });
+  $("touchIcon").href=icons[0].src;
+  manifest(icons.slice(1));
+};
+appIcon.src=favicon;
 </script>
 </body>
 </html>
