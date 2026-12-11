@@ -1,0 +1,761 @@
+<!doctype html>
+<!-- Fictional banking UI mockup (Keystone). Static demo data only. Not a real bank. -->
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#0A1A2F">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230A1A2F'/%3E%3Cpath d='M13 46V33l8-10 4 5-6 7v11zm38 0V33l-8-10-4 5 6 7v11zM24 18h16l-4 14h-8z' fill='%23C9A227'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230A1A2F'/%3E%3Cpath d='M13 46V33l8-10 4 5-6 7v11zm38 0V33l-8-10-4 5 6 7v11zM24 18h16l-4 14h-8z' fill='%23C9A227'/%3E%3C/svg%3E">
+<title>Keystone Private</title>
+<style>
+:root{
+  color-scheme:dark;--navy:#0a1a2f;--panel:#11243b;--line:#263951;
+  --gold:#c9a227;--light-gold:#e7c86d;--text:#f4f6fb;--muted:#a0aec2;
+  --green:#77dbb2;--top:env(safe-area-inset-top,0px);--bottom:env(safe-area-inset-bottom,0px);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:#050e1b;color:var(--text);-webkit-tap-highlight-color:transparent}
+button,input{font:inherit}
+button{color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:2px solid var(--light-gold);outline-offset:3px}
+button:disabled{opacity:.35;cursor:default}
+[hidden]{display:none!important}
+h1,h2,h3,p{margin:0}
+svg{display:block}
+.num,.amount,.key,.reference{font-variant-numeric:tabular-nums}
+.amount{white-space:nowrap}
+.app{width:100%;max-width:430px;height:100dvh;margin:auto;position:relative;
+  overflow:hidden;background:var(--navy);box-shadow:0 0 80px #0007}
+.login,.shell{height:100%;display:flex;flex-direction:column}
+.login{overflow:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;
+  padding:calc(24px + var(--top)) 24px calc(22px + var(--bottom));
+  background:radial-gradient(ellipse at 50% 10%,#1b3450 0%,var(--navy) 62%)}
+.login-inner{width:min(100%,290px);margin:auto;text-align:center;padding:12px 0}
+.brand{display:inline-flex;align-items:center;gap:8px;color:var(--light-gold);
+  font-size:12px;font-weight:720;letter-spacing:.23em;white-space:nowrap}
+.brand svg{width:26px;height:26px;color:var(--gold)}
+.login .brand{font-size:23px;gap:8px}
+.login .brand svg{width:45px;height:45px}
+.private-label,.eyebrow{font-size:10px;font-weight:720;letter-spacing:.19em;text-transform:uppercase}
+.private-label{color:var(--muted);margin:7px 0 clamp(20px,5vh,47px)}
+.face,.key,.icon-button,.nav-item,.quick,.bar,.action-row,.back{
+  border:0;background:none;padding:0}
+.face{display:flex;align-items:center;justify-content:center;gap:8px;margin:auto;
+  color:var(--light-gold);min-height:44px;font-weight:650;font-size:14px}
+.face svg{width:21px;height:21px}
+.pin-label{color:var(--muted);font-size:13px;margin-top:12px}
+.dots{display:flex;justify-content:center;gap:13px;padding:17px 0 22px}
+.dot{width:9px;height:9px;border:1px solid #8797ad;border-radius:50%;transition:.18s}
+.dot.filled{background:var(--light-gold);border-color:var(--light-gold);transform:scale(1.13)}
+.dots.unlocking{animation:pulse .4s ease both}
+@keyframes pulse{50%{transform:scale(1.13)}100%{opacity:.2;transform:scale(.94)}}
+.pad{display:grid;grid-template-columns:repeat(3,1fr);justify-items:center;gap:8px 11px}
+.key{display:grid;place-items:center;width:clamp(48px,8.5vh,65px);aspect-ratio:1;border-radius:50%;
+  border:1px solid #35485f;background:#ffffff09;font-size:24px;transition:background .15s,transform .15s}
+.key:active{background:#ffffff24;transform:scale(.93)}
+.key.delete{background:none;border-color:transparent}
+.key svg{width:23px;height:23px}
+.demo{color:var(--muted);font-size:11px;margin-top:18px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:calc(var(--top) + 10px) 20px 8px;min-height:calc(var(--top) + 58px);flex:none}
+.icon-button{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;
+  background:#ffffff0b;position:relative;flex:none}
+.icon-button svg,.back svg{width:20px;height:20px}
+.unread{position:absolute;width:8px;height:8px;border-radius:50%;background:var(--gold);
+  border:2px solid var(--navy);right:9px;top:8px}
+.scroll{overflow:auto;flex:1;min-height:0;overscroll-behavior-y:contain;
+  -webkit-overflow-scrolling:touch;scrollbar-width:none}
+.scroll::-webkit-scrollbar{display:none}
+.view{padding:9px 20px 24px;animation:enter .24s cubic-bezier(.2,.8,.2,1) both}
+@keyframes enter{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+h1{font-size:29px;font-weight:740;letter-spacing:-.043em;line-height:1.13}
+.page-title{margin:3px 0 16px}
+.subtitle{color:var(--muted);font-size:13px;line-height:1.45;margin-top:6px}
+.eyebrow{color:var(--light-gold);margin-bottom:5px}
+.hero{margin-top:16px;border:1px solid #786234;border-radius:20px;position:relative;overflow:hidden;
+  min-height:128px;padding:17px 16px;background:radial-gradient(ellipse at 90% 0%,#38433f 0%,transparent 65%),
+  linear-gradient(125deg,#203653,#14263e 74%);box-shadow:0 9px 24px #020a1555}
+.hero::before,.hero::after{content:"";position:absolute;pointer-events:none;border:1px solid #e8c66c25;
+  width:185px;height:185px;transform:rotate(35deg);border-radius:29px;right:-78px;top:2px}
+.hero::after{right:-55px;top:17px}
+.hero > *{position:relative;z-index:1}
+.hero-label{color:#e2e8f1;font-size:13px}
+.hero .amount{font-size:clamp(21px,7vw,34px);font-weight:730;letter-spacing:-.053em;margin-top:5px}
+.hero .eye{position:absolute;top:10px;right:11px;width:36px;height:36px;color:var(--light-gold)}
+.hero-foot{color:#c3cede;font-size:11px;margin-top:9px}
+.quicks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin:17px 0 21px}
+.quick{display:grid;justify-items:center;gap:7px;font-size:11px;font-weight:620;min-width:0}
+.quick span:first-child,.tile{display:grid;place-items:center;width:41px;height:41px;border-radius:13px;
+  color:var(--light-gold);background:#c9a22715;border:1px solid #c9a22728;flex:none}
+.quick svg,.tile svg{width:19px;height:19px}
+.quick:active span:first-child,.action-row:active,.nav-item:active{background:#ffffff12}
+.section-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:20px 0 9px}
+h2{font-size:17px;letter-spacing:-.02em}
+.link{border:0;background:none;color:var(--light-gold);font-size:12px;font-weight:670;padding:6px 0;white-space:nowrap}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.action-row,.tx{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:10px 11px;min-width:0}
+.action-row + .action-row,.tx + .tx{border-top:1px solid var(--line)}
+.row-copy{flex:1;min-width:0}
+.row-title{font-size:13px;font-weight:660;line-height:1.25;overflow-wrap:anywhere}
+.row-sub{font-size:11px;color:var(--muted);line-height:1.35;margin-top:3px}
+.row-right{text-align:right;flex:none}
+.row-right .amount,.action-row > .amount{font-size:13px;font-weight:690}
+.credit{color:var(--green)}
+.chev{width:15px;height:15px;color:var(--muted);flex:none}
+.tx .tile,.action-row .tile{width:34px;height:34px;border-radius:11px}
+.tile.blue{color:#a7cef4;background:#6caae91a;border-color:#6caae925}
+.tile.green{color:#87dfbd;background:#56c49d18;border-color:#56c49d28}
+.tile.rose{color:#efb3bf;background:#cf77921c;border-color:#cf779229}
+.tile.purple{color:#cfc0fb;background:#a98ae823;border-color:#a98ae82d}
+.teaser{display:flex;gap:14px;align-items:center;padding:13px;margin-top:12px}
+.teaser-chart{display:flex;align-items:flex-end;gap:4px;height:33px;flex:none}
+.teaser-chart i{display:block;width:6px;border-
+radius:3px 3px 1px 1px;background:#766844}
+.teaser-chart i:nth-last-child(2){background:var(--light-gold)}
+.date{font-size:12px;color:#c3cede;font-weight:680;margin:16px 0 7px;text-transform:capitalize}
+.date:first-letter{text-transform:uppercase}
+.nav{flex:none;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));
+  border-top:1px solid #283951;background:#0e1e33;padding:5px 4px calc(5px + var(--bottom));z-index:2}
+.nav-item{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
+  min-height:46px;color:#a6b3c5;font-size:10px;font-weight:630;border-radius:10px}
+.nav-item svg{width:21px;height:21px}
+.nav-item[aria-current="page"]{color:var(--light-gold);background:#c9a22713}
+.chart-panel,.donut-panel,.form,.detail{padding:15px}
+.chart-head{display:flex;justify-content:space-between;align-items:baseline;gap:7px;flex-wrap:wrap}
+.chart-value{font-size:20px;font-weight:720;letter-spacing:-.03em;margin-top:4px}
+.chart-wrap{display:grid;grid-template-columns:auto minmax(0,1fr);gap:7px;margin-top:15px}
+.axis{height:132px;display:flex;flex-direction:column;justify-content:space-between;
+  color:var(--muted);font-size:9px;text-align:right}
+.plot{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:2px;position:relative}
+.plot::before{content:"";position:absolute;inset:0 0 17px;
+  background:repeating-linear-gradient(to bottom,#ffffff17 0 1px,transparent 1px 33.333%);pointer-events:none}
+.bar{z-index:1;display:grid;grid-template-rows:132px 17px;min-width:0;align-items:end;justify-items:center}
+.bar i{display:block;width:72%;max-width:19px;min-width:4px;height:var(--height);
+  background:linear-gradient(#8a794b,#544a35);border-radius:4px 4px 1px 1px}
+.bar[aria-pressed="true"] i{background:linear-gradient(#f2d689,#b38a27);box-shadow:0 0 13px #d4ae4433}
+.bar span{font-size:9px;color:var(--muted)}
+.bar[aria-pressed="true"] span{color:var(--light-gold)}
+.donut-layout{display:grid;grid-template-columns:104px minmax(0,1fr);align-items:center;gap:17px;margin-top:13px}
+.donut{width:104px;height:104px}
+.legend{list-style:none;padding:0;margin:0;display:grid;gap:7px;font-size:12px}
+.legend li{display:flex;gap:6px;align-items:center}
+.legend i{width:8px;height:8px;border-radius:50%;flex:none}
+.legend .num{margin-left:auto;color:#dfe6f2}
+.average{border-top:1px solid var(--line);padding-top:12px;margin-top:15px;display:flex;
+  justify-content:space-between;gap:6px;align-items:baseline;font-size:12px;color:var(--muted)}
+.average strong{color:var(--text)}
+.metal{aspect-ratio:1.62;border-radius:19px;border:1px solid #687077;padding:clamp(12px,4vw,17px);
+  display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;position:relative;
+  background:repeating-linear-gradient(104deg,#ffffff06 0 1px,transparent 1px 4px),
+  radial-gradient(ellipse at 89% 7%,#59606a 0%,#303845 34%,transparent 70%),
+  linear-gradient(128deg,#222b38,#0d1420 70%);box-shadow:0 12px 24px #02071188}
+.metal::after{content:"";position:absolute;right:-35px;bottom:-45px;width:170px;height:170px;
+  border:1px solid #f5d6862b;transform:rotate(37deg);border-radius:20px;pointer-events:none}
+.metal-top,.metal-foot{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.metal .brand{font-size:10px}
+.metal .private-label{margin:0;color:var(--light-gold);font-size:9px}
+.chip-line{display:flex;align-items:center;gap:9px;color:#dfc888}
+.chip{width:34px;height:26px}
+.contactless{width:20px;height:20px}
+.card-number{font-size:clamp(15px,4.9vw,22px);letter-spacing:.09em;font-weight:620;color:#f0e2ba;white-space:nowrap}
+.metal-foot{font-size:10px;letter-spacing:.075em;color:#e5dfd1}
+.metal-foot small{display:block;font-size:7px;color:#c9c4bb;margin-bottom:2px}
+.scheme{width:37px;height:24px;color:var(--light-gold)}
+.back{display:inline-flex;align-items:center;gap:4px;color:var(--light-gold);
+  font-size:13px;min-height:31px;margin-bottom:9px}
+.payment-options{margin-bottom:13px}
+.form label{display:block;margin-bottom:13px;font-size:12px;color:#d5dfed;font-weight:620}
+.form input{display:block;width:100%;min-width:0;margin-top:5px;padding:10px 11px;
+  min-height:43px;background:#0c1b2e;border:1px solid #394d66;border-radius:9px;color:var(--text);font-size:16px}
+.form input::placeholder{color:#8292a8}
+.primary{border:0;border-radius:11px;color:#162034;background:linear-gradient(110deg,#e9cf80,#c6a044);
+  min-height:44px;width:100%;font-weight:750;padding:9px 12px}
+.detail p{font-size:13px;color:#c3cede;line-height:1.5}
+.detail p + p{margin-top:9px}
+.detail h2{margin-bottom:8px}
+.detail dl{margin:0 0 13px}
+.detail dl div{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--line);font-size:13px}
+.detail dt{color:var(--muted)}
+.detail dd{margin:0;text-align:right;overflow-wrap:anywhere;min-width:0}
+.success{text-align:center}
+.success .primary{margin-top:15px}
+.check{width:62px;height:62px;margin:4px auto 13px;color:var(--light-gold)}
+.check path{stroke-dasharray:30;stroke-dashoffset:30;animation:draw .55s .14s ease forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.profile{display:flex;align-items:center;gap:12px;padding:14px;margin-bottom:13px}
+.avatar{display:grid;place-items:center;width:49px;height:49px;flex:none;border-radius:50%;
+  color:var(--light-gold);font-weight:750;background:#c9a22720;border:1px solid #c9a22750}
+.overlay{position:absolute;inset:0;background:#020710a9;z-index:4;display:flex;
+  align-items:flex-end;animation:enter .18s ease}
+.sheet{width:100%;max-height:85%;overflow:auto;background:#172b44;border:1px solid #41546c;
+  border-radius:22px 22px 0 0;padding:13px 18px calc(18px + var(--bottom));box-shadow:0 -14px 36px #0007}
+.grabber{width:32px;height:4px;background:#728198;border-radius:4px;margin:0 auto 8px}
+.sheet-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.sheet-body{margin:9px 0 13px;color:#cdd8e7;font-size:13px;line-height:1.5}
+.sheet .reference{font-size:24px;letter-spacing:.16em;color:var(--light-gold)}
+.secondary{background:#ffffff0c;color:var(--text);border:1px solid var(--line);margin-top:8px}
+@media(min-width:431px){.app{border-inline:1px solid #26364b}}
+@media(max-width:350px){.view{padding-inline:13px}.top{padding-inline:13px}.nav-item{font-size:9px}.tx{gap:7px}.row-right .amount{font-size:12px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" style="position:absolute">
+<defs>
+<symbol id="mark" viewBox="0 0 64 64"><path fill="currentColor" d="M8 49V33l10-12 5 6-7 9v13zm48 0V33L46 21l-5 6 7 9v13zM22 15h20l-5 18H27z"/></symbol>
+<symbol id="face" viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3m13-5h3a2 2 0 0 1 2 2v3M3 16v3a2 2 0 0 0 2 2h3m8 0h3a2 2 0 0 0 2-2v-3M8 9v1m8-1v1m-4-1v4h-1m-3 3c2 2 6 2 8 0"/></symbol>
+<symbol id="erase" viewBox="0 0 24 24"><path d="M21 6H9l-6 6 6 6h12zM12 9l6 6m0-6-6 6"/></symbol>
+<symbol id="home" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10H3zM9 20v-6h6v6"/></symbol>
+<symbol id="activity" viewBox="0 0 24 24"><path d="M4 7h15m-4-4 4 4-4 4m5 6H5m4-4-4 4 4 4"/></symbol>
+<symbol id="stats" viewBox="0 0 24 24"><path d="M3 20h18M6 16v-5m6 5V5m6 11V8"/></symbol>
+<symbol id="card" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 10h18m-14 5h4"/></symbol>
+<symbol id="more" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></symbol>
+<symbol id="bell" viewBox="0 0 24 24"><path d="M5 10a7 7 0 0 1 14 0c0 3 1 5 2 6H3c1-1 2-3 2-6zm4 9a3 3 0 0 0 6 0"/></symbol>
+<symbol id="eye" viewBox="0 0 24 24"><path d="M2 12s4-6 10-6 10 6 10 6-4 6-10 6-10-6-10-6Z"/><circle cx="12" cy="12" r="2.5"/></symbol>
+<symbol id="eye-off" viewBox="0 0 24 24"><path d="m3 3 18 18M10 6a9 9 0 0 1 2 0c6 0 10 6 10 6a18 18 0 0 1-3 3m-3 2a9 9 0 0 1-4 1C6 18 2 12 2 12a18 1
+8 0 0 1 4-4"/></symbol>
+<symbol id="send" viewBox="0 0 24 24"><path d="m3 10 18-7-7 18-3-8-8-3zm8 3L21 3"/></symbol>
+<symbol id="receipt" viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2zm3 5h6m-6 4h6"/></symbol>
+<symbol id="phone" viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18h2"/></symbol>
+<symbol id="deposit" viewBox="0 0 24 24"><path d="M12 3v11m-4-4 4 4 4-4m-12 4v5a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"/></symbol>
+<symbol id="wallet" viewBox="0 0 24 24"><path d="M19 7H6a3 3 0 0 1 0-6h11v6M3 4v14a3 3 0 0 0 3 3h13v-4m0-6V7"/><path d="M21 11h-5a3 3 0 0 0 0 6h5z"/></symbol>
+<symbol id="save" viewBox="0 0 24 24"><path d="M4 8h16l-2 12H6zm3 0 3-5h4l3 5m-8 6h6"/></symbol>
+<symbol id="shop" viewBox="0 0 24 24"><path d="M5 7h14l2 13H3zm4 1V6a3 3 0 0 1 6 0v2"/></symbol>
+<symbol id="car" viewBox="0 0 24 24"><path d="m5 10 2-5h10l2 5m-14 0h14l2 3v5H3v-5zm1 8v2m12-2v2M6 14h2m8 0h2"/></symbol>
+<symbol id="food" viewBox="0 0 24 24"><path d="M5 3v5a3 3 0 0 0 6 0V3M8 3v18m11 0V3c-3 2-4 5-4 10h4"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="4"/><path d="m10 9 5 3-5 3z"/></symbol>
+<symbol id="plane" viewBox="0 0 24 24"><path d="M12 21v-4m-4 4 4-2 4 2m-4-4-9 2v-4l7-5V5c0-3 4-3 4 0v5l7 5v4l-9-2Z"/></symbol>
+<symbol id="health" viewBox="0 0 24 24"><path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z"/></symbol>
+<symbol id="lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/></symbol>
+<symbol id="settings" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16M8 4v4m8 2v4m-6 2v4"/></symbol>
+<symbol id="help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 4 3c-1 .5-1 1-1 2m0 3h.01"/></symbol>
+<symbol id="chevron" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+<symbol id="back" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+<symbol id="wave" viewBox="0 0 24 24"><path d="M5 9a5 5 0 0 1 0 6m4-9a9 9 0 0 1 0 12m4-15a13 13 0 0 1 0 18"/></symbol>
+</defs>
+</svg>
+
+<div class="app">
+  <section class="login" id="login" aria-label="Acesso Keystone">
+    <div class="login-inner">
+      <div class="brand"><svg aria-hidden="true"><use href="#mark"/></svg>KEYSTONE</div>
+      <p class="private-label">Private Banking</p>
+      <button class="face" id="face"></button>
+      <p class="pin-label" id="pin-label">Introduza o PIN</p>
+      <div class="dots" id="dots" role="status" aria-label="0 de 6 dígitos"></div>
+      <div class="pad" id="pad" aria-label="Teclado numérico"></div>
+    </div>
+  </section>
+  <div class="shell" id="shell" hidden>
+    <header class="top" id="top"></header>
+    <main class="scroll" id="scroll" tabindex="-1"></main>
+    <nav class="nav" id="nav" aria-label="Navegação principal"></nav>
+  </div>
+  <div class="overlay" id="overlay" hidden>
+    <section class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
+      <div class="grabber"></div>
+      <div class="sheet-head"><h2 id="sheet-title"></h2><button class="icon-button" id="close-sheet" aria-label="Fechar"></button></div>
+      <div class="sheet-body" id="sheet-body"></div>
+      <div id="sheet-actions"></div>
+    </section>
+  </div>
+</div>
+
+<script>
+"use strict";
+
+const $ = id => document.getElementById(id);
+const icon = (name, cls = "") => `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#${name}"/></svg>`;
+const brand = `<span class="brand"><svg aria-hidden="true"><use href="#mark"/></svg>KEYSTONE</span>`;
+const safe = value => String(value).replace(/[&<>"']/g, char => ({
+  "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;"
+})[char]);
+const decimal = new Intl.NumberFormat("pt-PT", {minimumFractionDigits:2, maximumFractionDigits:2});
+const dateFormat = new Intl.DateTimeFormat("pt-PT", {
+  weekday:"long", day:"numeric", month:"long", timeZone:"UTC"
+});
+const demoDate = Date.UTC(2026, 11, 11);
+const dayLength = 86400000;
+const tabs = [
+  ["home","Início","home"],["activity","Movimentos","activity"],["stats","Estatísticas","stats"],
+  ["cards","Cartões","card"],["more","Mais","more"]
+];
+const categories = {
+  market:["Supermercado","shop","green"], transport:["Transportes","car","blue"],
+  transfer:["Transferências","activity","purple"], subscription:["Subscrições","play","purple"],
+  fuel:["Combustível","car","blue"], travel:["Viagens","plane","blue"],
+  shopping:["Compras","shop","rose"], food:["Restauração","food",""],
+  health:["Saúde","health","green"], income:["Rendimentos","deposit","green"],
+  house:["Casa","home",""]
+};
+const merchants = [
+  ["Pingo Doce","market"],["Continente","market"],["Mercadona","market"],
+  ["Uber","transport"],["Bolt","transport"],["MB WAY · Inês","transfer"],
+  ["MB WAY · Miguel","transfer"],["MB WAY · Joana","transfer"],["MB WAY · Diogo","transfer"],
+  ["Netflix","subscription"],["Spotify","subscription"],["Apple.com/bill","subscription"],
+  ["Galp","fuel"],["Repsol","fuel"],["TAP Air Portugal","travel"],["Zara","shopping"],
+  ["El Corte Inglés","shopping"],["Ramiro","food"],["Cervejaria Trindade","food"],
+  ["Solar dos Presuntos","food"],["Farmácia Central","health"],["Auchan","market"],
+  ["Worten","shopping"],["Hermès","shopping"],["Hotel Valverde","travel"],
+  ["Transferência recebida - Family Office","income"],["Dividendos","income"],
+  ["Condomínio · Lapa","house"],["EPAL","house"],["Brisa","transport"],
+  ["Garagem Avenida","transport"],["Fundação Calouste Gulbenkian","shopping"]
+];
+// Dias anteriores à data da demonstração, índice do comerciante, valor em cêntimos e hora.
+const transactions = [
+  [0,0,-6842,"12:44"],[0,3,-1260,"09:18"],[0,5,-4500,"08:52"],
+  [1,17,-12860,"21:36"],[1,12,-9244,"17:10"],[1,11,-299,"07:34"],
+  [2,16,-38990,"18:26"],[2,21,-11438,"12:15"],
+  [3,20,-2190,"16:41"],[3,4,-970,"10:12"],
+  [4,1,-15263,"18:04"],[4,10,-899,"07:03"],
+  [5,19,-17680,"22:05"],[5,30,-780,"19:02"],
+  [6,14,-118460,"15:44"],[6,7,6500,"11:02"],[6,2,-7633,"10:06"],
+  [7,22,-12999,"15:11"],[7,13,-8122,"09:46"],
+  [8,25,25000000,"09:00"],[8,28,-6290,"07:58"],
+  [9,15,-17490,"19:20"],[9,9,-1399,"07:21"],
+  [10,27,-84000,"09:00"],[10,6,-8500,"08:42"],
+  [11,18,-8450,"21:10"],[11,0,-5248,"13:40"],
+  [12,24,-235000,"12:22"],[12,3,-1540,"11:04"],
+  [13,23,-1840000,"16:04"],[13,30,-1220,"13:31"],
+  [14,26,1834752,"08:45"],[14,17,-21150,"22:16"],
+  [15,16,-42500,"18:54"],[15,20,-3495,"10:17"],
+  [16,8,-2800,"20:04"],[16,21,-13643,"13:50"],
+  [17,12,-8795,"18:31"],[17,29,-560,"15:22"],
+  [19,19,-14780,"21:31"],[19,4,-1380,"19:22"],
+  [20,1,-9842,"12:13"],[20,31,-3500,"10:04"],
+  [22,14,-273640,"17:45"],[22,2,-7369,"09:48"],
+  [25,22,-74900,"14:12"],[25,11,-999,"07:34"],
+  [27,18,-6530,"20:48"],[27,13,-7631,"12:33"],
+  [29,7,-12000,"08:50"],[30,15,-24995,"18:20"],[30,20,-1765,"11:13"],
+  [34,10,-899,"07:02"],[35,3,-1860,"18:22"],[35,0,-7030,"10:58"],
+  [38,25,25000000,"09:00"],[38,9,-1399,"07:21"],
+  [40,27,-84000,"09:00"],[41,18,-9870,"22:05"],[41,12,-9320,"16:44"],
+  [43,26,924840,"09:13"],[44,21,-10255,"15:28"],[45,6,7500,"10:20"],
+  [47,24,-91500,"13:02"],[49,16,-59880,"19:21"],[49,4,-850,"16:05"],
+  [52,17,-16420,"21:44"],[52,11,-299,"07:32"],[54,2,-4768,"11:44"],
+  [56,29,-1450,"17:58"],[58,22,-24899,"13:22"],[59,20,-2574,"12:33"],
+  [61,19,-11890,"21:14"],[62,13,-9120,"18:25"],[63,5,-3400,"09:14"],
+  [64,14,-95680,"14:20"],[66,25,25000000,"09:00"],[66,10,-899,"07:03"],
+  [69,9,-1399,"07:21"],[71,27,-84000,"09:00"]
+];
+const months = [
+  ["Jan","Janeiro",1820462],["Fev","Fevereiro",1248570],["Mar","Março",2218933],
+  ["Abr","Abril",1672005],["Mai","Maio",3345672],["Jun","Junho",2484500],
+  ["Jul","Julho",3685709],["Ago","Agosto",4326816],["Set","Setembro",1942361],
+  ["Out","Outubro",2816070],["Nov","Novembro",8743011],["Dez","Dezembro",1512875]
+];
+const breakdo
+wn = [
+  ["Casa",27,"#d8b65b"],["Viagens",24,"#7da7d2"],["Restaurantes",13,"#84c4ae"],
+  ["Compras",22,"#cc9faf"],["Carros",8,"#a49bcc"],["Outros",6,"#77869c"]
+];
+const profile = {
+  documents:{title:"Documentos e extratos",icon:"receipt",copy:"Consulte os extratos mensais das suas contas.",items:[
+    ["Extrato de novembro de 2026","Conta Private · •••• 7842","Período de 1 a 30 de novembro de 2026."],
+    ["Extrato de outubro de 2026","Conta Private · •••• 7842","Período de 1 a 31 de outubro de 2026."]]},
+  notifications:{title:"Notificações",icon:"bell",copy:"Acompanhe os avisos da sua conta.",items:[
+    ["Transferência recebida","3 de dezembro · 09:00","Crédito recebido de Family Office na Conta Private.",25000000],
+    ["Extrato disponível","1 de dezembro · 08:00","O extrato de novembro de 2026 já pode ser consultado em Documentos e extratos."]]},
+  security:{title:"Segurança e privacidade",icon:"lock",copy:"Consulte as opções de acesso e privacidade deste dispositivo.",items:[
+    ["Acesso biométrico","Face ID","Pode usar Face ID para aceder à aplicação neste dispositivo."],
+    ["Dispositivo atual","Sessão atual","A sua sessão termina quando sai da aplicação."]]},
+  help:{title:"Ajuda",icon:"help",copy:"Informações sobre o serviço Private.",items:[
+    ["Gestor Private","Apoio ao cliente","Contacte o seu Gestor Private para obter informações sobre as suas contas ou marcar uma reunião."],
+    ["Operações","Transferências e cartões","Consulte as transferências em Movimentos e faça a gestão do seu cartão em Cartões."]]},
+  settings:{title:"Definições",icon:"settings",copy:"Preferências da aplicação.",items:[
+    ["Idioma","Português (Portugal)","A interface e as datas são apresentadas em português europeu."],
+    ["Moeda","Euro (EUR)","Os saldos e movimentos são apresentados em euros."]]}
+};
+const names = {transfer:"Transferir", mb:"MB WAY", state:"Pagamentos ao Estado"};
+let screen = "home", selectedMonth = 10, masked = false, unread = true;
+let locked = false, contactless = true, monthlyLimit = 2000000;
+let paymentMode = "transfer", paymentStage = "form", draft = {};
+let profilePage = "", lastFocus = null, pinLength = 0, unlocking = false;
+
+function money(cents, signed = false) {
+  const sign = cents < 0 ? "−" : signed && cents > 0 ? "+" : "";
+  const parts = decimal.formatToParts(Math.abs(cents) / 100);
+  const number = parts.map(part => part.type === "group" ? "." : part.value).join("");
+  const [whole, fraction] = number.split(",");
+  return `${sign}${whole.replace(/\B(?=(\d{3})+(?!\d))/g,".")},${fraction} €`;
+}
+function amount(cents, signed = false) {
+  return `<span class="amount">${masked ? '<span aria-label="Montante oculto">••••••</span>' : money(cents,signed)}</span>`;
+}
+function tile(name, color = "") { return `<span class="tile ${color}">${icon(name)}</span>`; }
+function row(action, glyph, title, sub = "", trailing = "") {
+  return `<button type="button" class="action-row" data-action="${action}">${tile(glyph)}
+    <span class="row-copy"><span class="row-title">${title}</span>${sub ? `<span class="row-sub" style="display:block">${sub}</span>` : ""}</span>
+    ${trailing}${icon("chevron","chev")}</button>`;
+}
+function heading(title, sub = "") {
+  return `<div class="page-title"><h1>${title}</h1>${sub ? `<p class="subtitle">${sub}</p>` : ""}</div>`;
+}
+function back(label, action) {
+  return `<button type="button" class="back" data-action="${action}">${icon("back")}${label}</button>`;
+}
+function txRow(transaction) {
+  const [, index, cents, time] = transaction;
+  const [merchant, key] = merchants[index];
+  const [category, glyph, color] = categories[key];
+  return `<div class="tx">${tile(glyph,color)}<div class="row-copy">
+    <div class="row-title">${merchant}</div><div class="row-sub">${category}</div></div>
+    <div class="row-right${cents > 0 ? " credit" : ""}">${amount(cents,true)}<div class="row-sub num">${time}</div></div></div>`;
+}
+function dayLabel(day) {
+  if (day === 0) return "Hoje";
+  if (day === 1) return "Ontem";
+  return dateFormat.format(new Date(demoDate - day * dayLength));
+}
+function home() {
+  const quicks = [["pay-transfer","send","Transferir"],["pay-options","receipt","Pagamentos"],
+    ["pay-mb","phone","MB Way"],["deposit","deposit","Depositar"]];
+  return `<p class="eyebrow">Área Private</p><h1>Olá, Caetano</h1>
+    <section class="hero" aria-label="Património total">
+      <div class="hero-label">Património total</div><div>${amount(1432289422)}</div>
+      <button type="button" class="icon-button eye" data-action="mask" aria-label="${masked ? "Mostrar montantes" : "Ocultar montantes"}" aria-pressed="${masked}">${icon(masked ? "eye-off" : "eye")}</button>
+      <p class="hero-foot">Saldo consolidado · EUR</p>
+    </section>
+    <div class="quicks">${quicks.map(([action,glyph,label]) => `<button type="button" class="quick" data-action="${action}"><span>${icon(glyph)}</span><span>${label}</span></button>`).join("")}</div>
+    <div class="section-head"><h2>Contas</h2></div>
+    <div class="panel">${row("private-account","wallet","Conta Private","****7842",amount(1420911487))}
+      ${row("savings","save","Conta Poupança+","Poupança à ordem",amount(11377935))}</div>
+    <button type="button" class="panel action-row teaser" data-action="tab-stats">
+      <span class="row-copy"><span class="row-title">Gastos por mês</span><span class="row-sub" style="display:block">Dezembro · ${amount(months[11][2])}</span></span>
+      <span class="teaser-chart" aria-hidden="true">${months.slice(-7).map(month => `<i style="height:${Math.max(5,month[2]/9000000*33)}px"></i>`).join("")}</span>${icon("chevron","chev")}
+    </button>
+    <div class="section-head"><h2>Movimentos recentes</h2><button class="link" data-action="tab-activity">Ver todos</button></div>
+    <div class="panel">${transactions.slice(0,4).map(txRow).join("")}</div>`;
+}
+function activity() {
+  const groups = new Map();
+  for (const tx of transactions) {
+    if (!groups.has(tx[0])) groups.set(tx[0], []);
+    groups.get(tx[0]).push(tx);
+  }
+  return heading("Movimentos","Conta Private · •••• 7842") +
+    [...groups].map(([day, list]) => `<section><h2 class="date">${dayLabel(day)}</h2><div class="panel">${list.map(txRow).join("")}</div></section>`).join("");
+}
+function stats() {
+  let offset = 0;
+  const circumference = 2 * Math.PI * 39;
+  const arcs = breakdown.map(([,share,color]) => {
+    const length = circumference * share / 100;
+    const arc = `<circle cx="51" cy="51" r="39" fill="none" stroke="${color}" stroke-width="12" stroke-dasharray="${length - 2.5} ${circumference}" stroke-dashoffset="${-offset}"/>`;
+    offset += length;
+    return arc;
+  }).join("");
+  const average = Math.round(months.reduce((sum,month) => sum + month[2],0) / months.length);
+  return heading("Estatísticas","Janeiro a dezembro de 2026") + `
+    <section class="panel chart-panel"><div class="chart-head"><h2>Gastos por mês</h2><span class="row-sub">${months[selectedMonth][1]} 2026</span></div>
+    <div class="chart-value" aria-live="polite">${amount(months[selectedMonth][2])}</div>
+    <div class="chart-wrap"><div class="axis" aria-hidden="true">${["90 mil","60 mil","30 mil","0"].map(value => `<span>${masked ? "·" : value}</span>`).join("")}</div>
+    <div class="plot" role="group" aria-label="Meses de 2026">${months.map(([short,label,cents],index) =>
+      `<button type="button" class="bar" data-action="month-${index}" aria-pressed="${index === selectedMonth}" aria-label="${label}${masked ? "" : `, ${money(cents)}`}"><i style="--height:${masked ? 25 : cents/9000000*100}%"></i><span>${short}</span></button>`).join("")}</div></div>
+    </section>
+    <div class="section-head"><h2>Gastos por categoria</h2></div>
+    <section class="panel donut-panel" aria-label="Distribuição anual de gastos">
+      <p class="row-sub">Distribuição anual</p>
+      <div class="donut-layout"><svg class="donut" viewBox="0 0 102 102" aria-hidden="true">
+        <circle cx="51" cy="51" r="39" fill="none" stroke="
+#283c54" stroke-width="12"/>
+        ${masked ? "" : `<g transform="rotate(-90 51 51)">${arcs}</g>`}
+        <text x="51" y="55" text-anchor="middle" fill="#dbe4f2" font-size="12" font-weight="650">2026</text>
+      </svg><ul class="legend">${breakdown.map(([label,share,color]) => `<li><i style="background:${color}"></i>${label}<span class="num">${masked ? "••" : `${share}%`}</span></li>`).join("")}</ul></div>
+      <div class="average"><span>Média mensal</span><strong>${amount(average)}</strong></div>
+    </section>`;
+}
+function cards() {
+  return heading("Cartões","Cartão de débito Private") + `
+    <div class="metal" aria-label="Cartão Keystone Private, terminado em 7842">
+      <div class="metal-top">${brand}<p class="private-label">PRIVATE</p></div>
+      <div class="chip-line"><svg class="chip" viewBox="0 0 38 29" aria-hidden="true">
+        <defs><linearGradient id="chip-gold" x2="1" y2="1"><stop stop-color="#f8dda0"/><stop offset="1" stop-color="#99743e"/></linearGradient></defs>
+        <rect x="1" y="1" width="36" height="27" rx="5" fill="url(#chip-gold)" stroke="#d7b87d"/>
+        <path d="M1 10h12l3-4h6l3 4h12M1 19h12l3 4h6l3-4h12M13 10v9m12-9v9M19 1v5m0 17v5" fill="none" stroke="#755830"/>
+      </svg>${icon("wave","contactless")}</div>
+      <div class="card-number num">5329 **** **** 7842</div>
+      <div class="metal-foot"><span>CAETANO ALVARES</span><span class="num"><small>VALIDADE</small>09/29</span>
+      <svg class="scheme" viewBox="0 0 40 26" aria-hidden="true"><path d="M2 20 12 5l10 15H2Zm16 0L28 5l10 15H18Z" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M10 20 20 5l10 15" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></div>
+    </div>
+    <div class="section-head"><h2>Gestão do cartão</h2></div>
+    <div class="panel">${row("card-lock","lock",locked ? "Desbloquear cartão" : "Bloquear cartão",locked ? "Temporariamente bloqueado" : "Cartão ativo")}
+      ${row("card-pin","face","Ver PIN")}${row("card-settings","settings","Definições")}
+      ${row("card-limit","stats","Limite mensal",amount(monthlyLimit))}</div>
+    <div class="section-head"><h2>Movimentos do cartão</h2></div>
+    <div class="panel">${transactions.filter(tx => !["income","transfer","house"].includes(merchants[tx[1]][1])).slice(0,5).map(txRow).join("")}</div>`;
+}
+function more() {
+  if (profilePage) {
+    const page = profile[profilePage];
+    return back("Mais","tab-more") + heading(page.title,page.copy) +
+      `<div class="panel">${page.items.map(([title,sub],index) => row(`detail-${index}`,page.icon,title,sub)).join("")}</div>`;
+  }
+  return heading("Mais") + `<div class="panel profile"><div class="avatar" aria-hidden="true">CA</div>
+    <div><h2>Caetano Alvares</h2><p class="row-sub">Cliente Private desde 2021</p></div></div>
+    <div class="panel">${Object.entries(profile).map(([id,page]) => row(`profile-${id}`,page.icon,page.title)).join("")}</div>
+    <button class="primary secondary" data-action="logout">Terminar sessão</button>`;
+}
+function paymentOptions() {
+  return `<div class="panel payment-options">${row("pay-transfer","send","Transferência bancária")}
+    ${row("pay-mb","phone","MB WAY")}${row("pay-state","receipt","Pagamentos ao Estado")}</div>`;
+}
+function field(key,label,placeholder,extra = "") {
+  return `<label>${label}<input name="${key}" value="${safe(draft[key] || "")}" placeholder="${placeholder}" ${extra}></label>`;
+}
+function payments() {
+  if (paymentStage === "options") return back("Início","tab-home") + heading("Pagamentos") + paymentOptions();
+  if (paymentStage === "success") return heading("Operação concluída") + `
+    <section class="panel detail success"><svg class="check" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true">
+      <circle cx="32" cy="32" r="28"/><path d="m20 32 8 8 16-17" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <h2>Operação concluída com sucesso</h2><p>${amount(draft.cents)} · ${safe(draft.target)}</p>
+      <p class="reference">Referência ${safe(draft.reference)}</p><button class="primary" data-action="tab-home">Voltar ao início</button></section>`;
+  if (paymentStage === "review") return back("Editar dados","pay-edit") + heading("Rever operação","Confirme os dados da operação.") + `
+    <section class="panel detail"><dl><div><dt>Operação</dt><dd>${names[paymentMode]}</dd></div>
+      <div><dt>Destino</dt><dd>${safe(draft.target)}</dd></div>
+      ${draft.iban ? `<div><dt>IBAN</dt><dd class="num">${safe(draft.iban)}</dd></div>` : ""}
+      ${draft.description ? `<div><dt>Descrição</dt><dd>${safe(draft.description)}</dd></div>` : ""}
+      <div><dt>Montante</dt><dd>${amount(draft.cents)}</dd></div></dl>
+      <button class="primary" data-action="pay-confirm">Confirmar operação</button></section>`;
+  const targetFields = {
+    transfer:() => field("beneficiary","Beneficiário","Nome do beneficiário","required maxlength='64'") +
+      field("iban","IBAN","PT50 0000 0000 0000 0000 0000 0","required maxlength='42' autocapitalize='characters' spellcheck='false'"),
+    mb:() => field("mobile","Número de telemóvel","9XX XXX XXX","required inputmode='tel' maxlength='16'"),
+    state:() => field("stateRef","Referência de pagamento","000 000 000 000 000","required inputmode='numeric' maxlength='20'")
+  };
+  return back("Pagamentos","pay-options") + heading(names[paymentMode],"Nova operação") + `
+    <form class="panel form" id="payment-form">${targetFields[paymentMode]()}
+      ${field("sum","Montante (€)","0,00","required inputmode='decimal' maxlength='16'")}
+      ${field("description","Descrição","Opcional","maxlength='80'")}
+      <button class="primary" type="submit">Rever operação</button>
+    </form>`;
+}
+
+function render(preserveScroll = false) {
+  const scroll = $("scroll");
+  const previous = scroll.scrollTop;
+  const views = {home,activity,stats,cards,more,payments};
+  const active = screen === "payments" ? "home" : screen;
+  $("top").innerHTML = `${brand}<button type="button" class="icon-button" data-action="profile-notifications" aria-label="${unread ? "Notificações por ler" : "Notificações"}">${icon("bell")}${unread ? '<span class="unread"></span>' : ""}</button>`;
+  $("nav").innerHTML = tabs.map(([id,label,glyph]) => `<button type="button" class="nav-item" data-action="tab-${id}" ${id === active ? 'aria-current="page"' : ""}>${icon(glyph)}<span>${label}</span></button>`).join("");
+  scroll.innerHTML = `<div class="view">${views[screen]()}</div>`;
+  scroll.scrollTop = preserveScroll ? previous : 0;
+}
+function go(destination) {
+  screen = destination;
+  profilePage = "";
+  render();
+  $("scroll").focus({preventScroll:true});
+}
+function payment(mode, stage = "form") {
+  screen = "payments";
+  paymentMode = mode;
+  paymentStage = stage;
+  draft = {};
+  render();
+  $("scroll").focus({preventScroll:true});
+}
+function openSheet(title, body, action = "", label = "Concluído") {
+  if ($("overlay").hidden) lastFocus = document.activeElement;
+  $("sheet-title").textContent = title;
+  $("sheet-body").innerHTML = body;
+  $("sheet-actions").innerHTML = `<button type="button" class="primary" data-action="${action || "sheet-close"}">${label}</button>`;
+  $("overlay").hidden = false;
+  $("shell").inert = true;
+  $("close-sheet").focus();
+}
+function closeSheet(restore = true) {
+  $("overlay").hidden = true;
+  $("shell").inert = false;
+  if (restore && lastFocus?.isConnected) lastFocus.focus();
+}
+function cardUpdate(action, update) {
+  update();
+  closeSheet(false);
+  render(true);
+  $("scroll").querySelector(`[data-action="${action}"]`)?.focus({preventScroll:true});
+}
+function referenceNumber() {
+  return `KS26-${String(Math.floor(100000 + Math.random() * 900000))}`;
+}
+function handleAction(action) {
+  if (action.startsWith("tab-")) return go(action.slice(4));
+  if (action.startsWith("month-")) {
+    if (masked) return;
+    selectedMonth = Number(action.slice(6));
+    render(true);
+    $("scroll").querySelector(`[data-action="${action}
+"]`).focus({preventScroll:true});
+    return;
+  }
+  if (action.startsWith("profile-")) {
+    profilePage = action.slice(8);
+    if (profilePage === "notifications") unread = false;
+    screen = "more";
+    render();
+    $("scroll").focus({preventScroll:true});
+    return;
+  }
+  if (action.startsWith("detail-")) {
+    const [title,,copy,cents] = profile[profilePage].items[Number(action.slice(7))];
+    return openSheet(title, `<p>${copy}${cents ? ` ${amount(cents,true)}` : ""}</p>`);
+  }
+  switch (action) {
+    case "mask":
+      masked = !masked;
+      render(true);
+      $("scroll").querySelector('[data-action="mask"]').focus({preventScroll:true});
+      break;
+    case "pay-transfer": payment("transfer"); break;
+    case "pay-options": payment("transfer","options"); break;
+    case "pay-mb": payment("mb"); break;
+    case "pay-state": payment("state"); break;
+    case "pay-edit":
+      paymentStage = "form";
+      render();
+      $("payment-form").querySelector("input").focus({preventScroll:true});
+      break;
+    case "pay-confirm":
+      draft.reference = referenceNumber();
+      paymentStage = "success";
+      render();
+      $("scroll").focus({preventScroll:true});
+      break;
+    case "private-account": openSheet("Conta Private",`<p>Conta à ordem · •••• 7842</p><p>Saldo disponível ${amount(1420911487)}</p>`); break;
+    case "savings": openSheet("Conta Poupança+",`<p>Poupança à ordem</p><p>Saldo disponível ${amount(11377935)}</p>`); break;
+    case "deposit": openSheet("Depositar","<p>Para depositar um cheque, apresente-o no balcão com a sua identificação e indique a conta de destino. Este ecrã é informativo.</p>"); break;
+    case "card-lock":
+      openSheet(locked ? "Desbloquear cartão" : "Bloquear cartão",
+        locked ? "<p>Reative os pagamentos e levantamentos do cartão •••• 7842.</p>" :
+        "<p>Suspenda temporariamente os pagamentos e levantamentos do cartão •••• 7842.</p>",
+        "toggle-lock",locked ? "Desbloquear" : "Bloquear");
+      break;
+    case "toggle-lock": cardUpdate("card-lock",() => { locked = !locked; }); break;
+    case "card-pin": openSheet("PIN do cartão",'<p class="reference">4826</p><p>Cartão terminado em 7842</p>'); break;
+    case "card-settings":
+      openSheet("Definições do cartão",`<p>Pagamentos por aproximação ${contactless ? "ativos" : "desativados"}.</p>`,
+        "toggle-contactless",contactless ? "Desativar aproximação" : "Ativar aproximação");
+      break;
+    case "toggle-contactless": cardUpdate("card-settings",() => { contactless = !contactless; }); break;
+    case "card-limit":
+      openSheet("Limite mensal",`<p>Limite atual ${amount(monthlyLimit)}</p><p>Limite alternativo ${amount(monthlyLimit === 2000000 ? 3000000 : 2000000)}</p>`,
+        masked ? "" : "toggle-limit",masked ? "Concluído" : "Aplicar limite alternativo");
+      break;
+    case "toggle-limit": cardUpdate("card-limit",() => { monthlyLimit = monthlyLimit === 2000000 ? 3000000 : 2000000; }); break;
+    case "sheet-close": closeSheet(); break;
+    case "logout":
+      $("shell").hidden = true;
+      $("login").hidden = false;
+      pinLength = 0;
+      unlocking = false;
+      draft = {};
+      updatePin();
+      $("face").focus();
+      break;
+  }
+}
+
+function updatePin() {
+  $("dots").innerHTML = Array.from({length:6},(_,index) => `<span class="dot${index < pinLength ? " filled" : ""}" aria-hidden="true"></span>`).join("");
+  $("dots").classList.toggle("unlocking",unlocking);
+  $("dots").setAttribute("aria-label",`${pinLength} de 6 dígitos`);
+  $("pin-label").textContent = unlocking ? "A desbloquear…" : "Introduza o PIN";
+}
+function unlock() {
+  if (unlocking) return;
+  pinLength = 6;
+  unlocking = true;
+  updatePin();
+  setTimeout(() => {
+    $("login").hidden = true;
+    $("shell").hidden = false;
+    go("home");
+  },400);
+}
+function inputPin(erase) {
+  if (unlocking) return;
+  pinLength = Math.max(0,pinLength + (erase ? -1 : 1));
+  if (pinLength === 6) unlock();
+  else updatePin();
+}
+
+$("face").innerHTML = `${icon("face")} Desbloquear com Face ID`;
+$("close-sheet").innerHTML = icon("close");
+$("pad").innerHTML = [..."123456789"].map(digit => `<button type="button" class="key" data-pin="${digit}">${digit}</button>`).join("") +
+  `<span aria-hidden="true"></span><button type="button" class="key" data-pin="0">0</button>
+  <button type="button" class="key delete" data-pin="erase" aria-label="Apagar dígito">${icon("erase")}</button>`;
+updatePin();
+$("face").addEventListener("click",unlock);
+$("close-sheet").addEventListener("click",() => closeSheet());
+$("overlay").addEventListener("click",event => { if (event.target === $("overlay")) closeSheet(); });
+document.addEventListener("click",event => {
+  const key = event.target.closest("[data-pin]");
+  if (key) inputPin(key.dataset.pin === "erase");
+  const button = event.target.closest("[data-action]");
+  if (button) handleAction(button.dataset.action);
+});
+document.addEventListener("keydown",event => {
+  if (!$("overlay").hidden) {
+    if (event.key === "Escape") closeSheet();
+    if (event.key === "Tab") {
+      const first = $("close-sheet"), last = $("sheet-actions").querySelector("button");
+      if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+      if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+    }
+    return;
+  }
+  if ($("login").hidden || event.ctrlKey || event.metaKey || event.altKey) return;
+  if (/^\d$/.test(event.key) || event.key === "Backspace") {
+    event.preventDefault();
+    inputPin(event.key === "Backspace");
+  }
+});
+document.addEventListener("input",event => {
+  if (event.target.form?.id === "payment-form") event.target.setCustomValidity("");
+});
+document.addEventListener("submit",event => {
+  const form = event.target;
+  if (form.id !== "payment-form") return;
+  event.preventDefault();
+  draft = Object.fromEntries([...new FormData(form)].map(([key,value]) => [key,value.trim()]));
+  const invalid = (name,message) => {
+    const field = form.elements.namedItem(name);
+    field.setCustomValidity(message);
+    field.reportValidity();
+  };
+  if (paymentMode === "transfer") {
+    const iban = draft.iban.replace(/\s+/g,"").toUpperCase();
+    if (!draft.beneficiary) return invalid("beneficiary","Indique o nome do beneficiário.");
+    if (!/^(?:PT\d{23}|(?!PT)[A-Z]{2}\d{2}[A-Z0-9]{11,30})$/.test(iban)) {
+      return invalid("iban","Introduza um IBAN com formato válido. Um IBAN português tem 25 caracteres.");
+    }
+    draft.iban = iban.match(/.{1,4}/g).join(" ");
+    draft.target = draft.beneficiary;
+  } else if (paymentMode === "mb") {
+    const mobile = draft.mobile.replace(/\s+/g,"");
+    if (!/^(?:\+351)?9\d{8}$/.test(mobile)) return invalid("mobile","Introduza um número de telemóvel português.");
+    draft.target = mobile;
+  } else {
+    const stateRef = draft.stateRef.replace(/\s+/g,"");
+    if (!/^\d{15}$/.test(stateRef)) return invalid("stateRef","Introduza os 15 dígitos da referência.");
+    draft.target = stateRef.match(/.{3}/g).join(" ");
+  }
+  const compact = draft.sum.replace(/\s+/g,"");
+  const normalized = compact.includes(",") ? compact.replace(/\./g,"").replace(",",".") : compact;
+  const cents = Math.round(Number(normalized) * 100);
+  if (!/^\d+(?:\.\d{1,2})?$/.test(normalized) || !Number.isSafeInteger(cents) || cents < 1) {
+    return invalid("sum","Introduza um montante superior a zero, com até duas casas decimais.");
+  }
+  draft.cents = cents;
+  paymentStage = "review";
+  render();
+  $("scroll").focus({preventScroll:true});
+});
+</script>
+</body>
+</html>
